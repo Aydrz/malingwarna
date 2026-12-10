@@ -1,0 +1,11 @@
+:root {
+  --font-display: "Schibsted Grotesk", sans-serif;
+  --font-display-weight: 600;
+  --font-display-tracking: 0.000em;
+  --font-text: "Schibsted Grotesk", sans-serif;
+  --font-text-weight: 400;
+  --font-text-tracking: 0.000em;
+  --font-mono: "JetBrains Mono", sans-serif;
+  --font-mono-weight: 400;
+  --font-mono-tracking: 0.000em;
+}

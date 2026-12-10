@@ -1,0 +1,32 @@
+[package]
+name = "malingwarna"
+version = "1.0.0"
+description = "MalingWarna Desktop - Offline Color Grading Preset & 3D LUT Studio"
+authors = ["Said Muhammad Naufal Muntazhar"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "malingwarna_lib"
+crate-type = ["rlib"]
+test = false
+doctest = false
+
+[[bin]]
+name = "MalingWarna"
+path = "src/main.rs"
+test = false
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+malingwarna-core = { path = "../crates/malingwarna-core" }
+tauri = { version = "2", features = ["image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.15"

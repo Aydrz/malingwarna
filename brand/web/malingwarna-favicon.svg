@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">MalingWarna app icon</title>
+  <rect id="tile" x="0" y="0" width="256" height="256" rx="52" fill="#121110"/>
+  <g id="symbol">
+    <path id="frame" fill="#F3F2EF" d="M44 74 H108 V112 H82 V172 H144 V146 H182 V210 H44 Z"/>
+    <path id="swatch" fill="#CC3219" d="M134 42 H212 V120 H134 Z"/>
+  </g>
+</svg>

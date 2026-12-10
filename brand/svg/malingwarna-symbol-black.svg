@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">MalingWarna symbol (one-colour dark)</title>
+  <g id="symbol" fill="#171514">
+    <path id="frame" d="M20 60 H102 V108 H68 V188 H148 V154 H196 V236 H20 Z"/>
+    <path id="swatch" d="M136 20 H236 V120 H136 Z"/>
+  </g>
+</svg>
