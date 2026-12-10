@@ -55,7 +55,7 @@ function bufferToObjectUrl(
 
 // Parses MWF1 binary packet: 4B magic + 12B dims/count + 4096B RGBA/Luma histogram + raw RGBA
 export function parseMwf1Packet(
-  raw: ArrayBuffer | Uint8Array,
+  raw: ArrayBuffer | Uint8Array | ArrayBufferView | number[],
   quality: RenderQuality = "sharp"
 ): PreviewFrame | null {
   let buf: ArrayBuffer;
@@ -66,16 +66,25 @@ export function parseMwf1Packet(
     buf = raw;
     byteOffset = 0;
     byteLength = raw.byteLength;
-  } else if (raw.buffer instanceof ArrayBuffer) {
-    buf = raw.buffer;
-    byteOffset = raw.byteOffset;
-    byteLength = raw.byteLength;
-  } else {
-    const copy = new Uint8Array(raw.byteLength);
-    copy.set(raw);
+  } else if (ArrayBuffer.isView(raw)) {
+    if (raw.buffer instanceof ArrayBuffer) {
+      buf = raw.buffer;
+      byteOffset = raw.byteOffset;
+      byteLength = raw.byteLength;
+    } else {
+      const copy = new Uint8Array(raw.byteLength);
+      copy.set(new Uint8Array(raw.buffer, raw.byteOffset, raw.byteLength));
+      buf = copy.buffer;
+      byteOffset = 0;
+      byteLength = copy.byteLength;
+    }
+  } else if (Array.isArray(raw)) {
+    const copy = new Uint8Array(raw);
     buf = copy.buffer;
     byteOffset = 0;
     byteLength = copy.byteLength;
+  } else {
+    throw new Error("Format paket bingkai pratinjau MWF1 tidak dikenali.");
   }
 
   // Empty response signals a superseded render ticket on the backend
@@ -248,7 +257,9 @@ export async function ipcGetOriginalPreviewUrl(): Promise<string | null> {
   if (!isTauriRuntime()) {
     return browserGetOriginalUrl();
   }
-  const bytes = await invoke<ArrayBuffer>("get_original_preview");
+  const bytes = await invoke<ArrayBuffer | Uint8Array | number[]>(
+    "get_original_preview"
+  );
   return bufferToObjectUrl(bytes, "image/jpeg");
 }
 
@@ -256,7 +267,9 @@ export async function ipcGetReferencePreviewUrl(): Promise<string | null> {
   if (!isTauriRuntime()) {
     return browserGetReferenceUrl();
   }
-  const bytes = await invoke<ArrayBuffer>("get_reference_preview");
+  const bytes = await invoke<ArrayBuffer | Uint8Array | number[]>(
+    "get_reference_preview"
+  );
   return bufferToObjectUrl(bytes, "image/jpeg");
 }
 
@@ -264,7 +277,9 @@ export async function ipcGetReferenceThumbUrl(): Promise<string | null> {
   if (!isTauriRuntime()) {
     return browserGetReferenceThumbUrl();
   }
-  const bytes = await invoke<ArrayBuffer>("get_reference_thumb");
+  const bytes = await invoke<ArrayBuffer | Uint8Array | number[]>(
+    "get_reference_thumb"
+  );
   return bufferToObjectUrl(bytes, "image/jpeg");
 }
 
@@ -272,7 +287,9 @@ export async function ipcGetTargetThumbUrl(): Promise<string | null> {
   if (!isTauriRuntime()) {
     return browserGetTargetThumbUrl();
   }
-  const bytes = await invoke<ArrayBuffer>("get_target_thumb");
+  const bytes = await invoke<ArrayBuffer | Uint8Array | number[]>(
+    "get_target_thumb"
+  );
   return bufferToObjectUrl(bytes, "image/jpeg");
 }
 
@@ -283,7 +300,10 @@ export async function ipcRenderPreviewFrame(
   if (!isTauriRuntime()) {
     return browserRenderPreviewFrame(recipe, quality);
   }
-  const buf = await invoke<ArrayBuffer>("render_preview", { recipe, quality });
+  const buf = await invoke<ArrayBuffer | Uint8Array | number[]>(
+    "render_preview",
+    { recipe, quality }
+  );
   return parseMwf1Packet(buf, quality);
 }
 

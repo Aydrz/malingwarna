@@ -494,7 +494,7 @@ function buildMockMwf1Buffer(width: number, height: number, rVal = 204): ArrayBu
 }
 
 describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Scheduler", () => {
-  it("parses MWF1 frames zero-copy, returns null for 0-byte superseded buffers, and rejects bad magic", () => {
+  it("parses MWF1 frames from ArrayBuffer, offset Uint8Array, and number[] fallback, handles empty buffers, and rejects bad data", () => {
     const buf = buildMockMwf1Buffer(2, 2, 204);
     const frame = parseMwf1Packet(buf, "fast");
     expect(frame).not.toBeNull();
@@ -510,8 +510,34 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
     expect(frame?.histogram.b[25]).toBe(4);
     expect(frame?.histogram.luma[80]).toBe(4);
 
-    expect(parseMwf1Packet(new ArrayBuffer(0), "fast")).toBeNull();
+    // Non-zero byteOffset Uint8Array view remains zero-copy
+    const padBytes = 16;
+    const padded = new Uint8Array(padBytes + buf.byteLength);
+    padded.set(new Uint8Array(buf), padBytes);
+    const viewSlice = new Uint8Array(padded.buffer, padBytes, buf.byteLength);
+    const fromView = parseMwf1Packet(viewSlice, "sharp");
+    expect(fromView).not.toBeNull();
+    expect(fromView?.rgba.buffer).toBe(padded.buffer);
+    expect(fromView?.rgba.byteOffset).toBe(padBytes + MWF1_HEADER_BYTES);
+    expect(Array.from(fromView?.rgba.slice(0, 4) ?? [])).toEqual([204, 50, 25, 255]);
+    expect(fromView?.histogram.r[204]).toBe(4);
 
+    // Plain JS number[] fallback (Tauri postMessage transport) parses cleanly
+    const plainBytes = Array.from(new Uint8Array(buf));
+    const fromArray = parseMwf1Packet(plainBytes, "fast");
+    expect(fromArray).not.toBeNull();
+    expect(fromArray?.width).toBe(2);
+    expect(fromArray?.height).toBe(2);
+    expect(Array.from(fromArray?.rgba.slice(0, 4) ?? [])).toEqual([204, 50, 25, 255]);
+    expect(fromArray?.histogram.totalPixels).toBe(4);
+    expect(fromArray?.histogram.luma[80]).toBe(4);
+
+    // Empty ArrayBuffer and empty number[] signal superseded render ticket
+    expect(parseMwf1Packet(new ArrayBuffer(0), "fast")).toBeNull();
+    expect(parseMwf1Packet([], "fast")).toBeNull();
+
+    // Truncated packet and invalid magic throw cleanly
+    expect(() => parseMwf1Packet(new Uint8Array(12), "sharp")).toThrow(/MWF1/i);
     const bad = new Uint8Array(MWF1_HEADER_BYTES + 4);
     bad.set([0x50, 0x4e, 0x47, 0x21], 0);
     expect(() => parseMwf1Packet(bad, "sharp")).toThrow(/MWF1/i);
@@ -806,6 +832,125 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
     expect(renderLog).toHaveLength(4);
     } finally {
       cleanup();
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
+    }
+  });
+
+  it("surfaces render_preview errors visibly instead of swallowing them and clears error on next valid frame", async () => {
+    window.__TAURI_INTERNALS__ = {};
+    Object.defineProperty(window, "innerWidth", {
+      writable: true,
+      configurable: true,
+      value: 1440,
+    });
+
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => "blob:mock-jpeg");
+    URL.revokeObjectURL = vi.fn();
+    const consoleErrorSpy = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+
+    try {
+      const mockInvoke = vi.mocked(invoke);
+      let renderAttempt = 0;
+
+      mockInvoke.mockImplementation((cmd) => {
+        if (cmd === "get_history") {
+          return Promise.resolve({
+            settings: {
+              theme: "dark",
+              defaultGroup: "Malingwarna",
+              lastExportDir: null,
+              defaultCubeSize: 33,
+              defaultSkinGuard: true,
+              defaultRawSafeWb: true,
+              defaultLockExposure: false,
+            },
+            history: [],
+            lightroomDir: null,
+            lightroomDetected: false,
+          });
+        }
+        if (cmd === "pick_image_file") {
+          return Promise.resolve("C:\\foto\\ref.jpg");
+        }
+        if (cmd === "load_reference_image") {
+          return Promise.resolve({
+            meta: {
+              fileName: "ref.jpg",
+              sourcePath: "C:\\foto\\ref.jpg",
+              format: "JPG",
+              isRaw: false,
+              originalWidth: 1600,
+              originalHeight: 1067,
+              previewWidth: 1080,
+              previewHeight: 720,
+            },
+            recipe: createDefaultRecipe(),
+            histogram: {
+              r: new Array(256).fill(1),
+              g: new Array(256).fill(1),
+              b: new Array(256).fill(1),
+              luma: new Array(256).fill(1),
+              totalPixels: 256,
+            },
+          });
+        }
+        if (
+          cmd === "get_original_preview" ||
+          cmd === "get_reference_preview" ||
+          cmd === "get_reference_thumb"
+        ) {
+          return Promise.resolve(new Uint8Array([0xff, 0xd8, 0xff, 0xd9]).buffer);
+        }
+        if (cmd === "render_preview") {
+          renderAttempt += 1;
+          if (renderAttempt === 1) {
+            return Promise.reject(
+              new Error("Render gagal karena paket pratinjau rusak.")
+            );
+          }
+          return Promise.resolve(buildMockMwf1Buffer(2, 2));
+        }
+        return Promise.reject(new Error(`Unexpected invoke: ${cmd}`));
+      });
+
+      await act(async () => {
+        render(<App />);
+        await Promise.resolve();
+      });
+
+      await act(async () => {
+        fireEvent.click(
+          screen.getByRole("button", { name: "Pilih Foto Referensi" })
+        );
+        await Promise.resolve();
+        await Promise.resolve();
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+
+      const alert = screen.getByRole("alert");
+      expect(alert).toHaveTextContent(
+        "Render gagal karena paket pratinjau rusak."
+      );
+      expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
+
+      await act(async () => {
+        fireEvent.change(screen.getByLabelText("Kontras"), {
+          target: { value: "15" },
+        });
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    } finally {
+      cleanup();
+      consoleErrorSpy.mockRestore();
       URL.createObjectURL = origCreateObjectURL;
       URL.revokeObjectURL = origRevokeObjectURL;
     }

@@ -142,6 +142,7 @@ export function App() {
   const sharpTimerRef = useRef<number | null>(null);
   const slowTimerRef = useRef<number | null>(null);
   const renderEpochRef = useRef(0);
+  const hadRenderErrorRef = useRef(false);
   const hasImageRef = useRef(false);
   const latestRecipeRef = useRef<PresetRecipe>(recipe);
   const baselineRecipeRef = useRef<PresetRecipe>(baselineRecipe);
@@ -312,18 +313,25 @@ export function App() {
         if (renderEpochRef.current === epoch) {
           setIsRenderingSlow(false);
           if (frame) {
+            if (hadRenderErrorRef.current) {
+              hadRenderErrorRef.current = false;
+              setDockError(null);
+            }
             setAfterFrame(frame);
             setHistogram(frame.histogram);
           }
         }
       })
-      .catch(() => {
+      .catch((err) => {
         if (slowTimerRef.current !== null) {
           window.clearTimeout(slowTimerRef.current);
           slowTimerRef.current = null;
         }
+        console.error("[MalingWarna] Gagal merender pratinjau:", err);
         if (renderEpochRef.current === epoch) {
           setIsRenderingSlow(false);
+          hadRenderErrorRef.current = true;
+          setDockError(extractErrorMessage(err));
         }
       })
       .finally(() => {

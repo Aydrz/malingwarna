@@ -86,15 +86,29 @@ fn percent_decode_header(raw: &str) -> String {
     String::from_utf8(out).unwrap_or_else(|_| raw.to_string())
 }
 
+pub fn extract_bytes_from_body(body: &InvokeBody) -> Result<Vec<u8>, String> {
+    match body {
+        InvokeBody::Raw(data) => Ok(data.clone()),
+        InvokeBody::Json(serde_json::Value::Array(arr)) => {
+            let mut out = Vec::with_capacity(arr.len());
+            for val in arr {
+                let Some(n) = val.as_u64().filter(|&v| v <= u8::MAX as u64) else {
+                    return Err("Payload array byte tidak valid.".to_string());
+                };
+                out.push(n as u8);
+            }
+            Ok(out)
+        }
+        InvokeBody::Json(_) => {
+            Err("Payload unggahan biner harus berupa raw ArrayBuffer/Uint8Array.".to_string())
+        }
+    }
+}
+
 fn extract_raw_upload(
     request: &Request<'_>,
 ) -> Result<(Vec<u8>, String, Option<String>, Option<AnalyzeOptions>), String> {
-    let bytes = match request.body() {
-        InvokeBody::Raw(data) => data.clone(),
-        InvokeBody::Json(_) => {
-            return Err("Payload unggahan biner harus berupa raw ArrayBuffer/Uint8Array.".to_string());
-        }
-    };
+    let bytes = extract_bytes_from_body(request.body())?;
     let headers = request.headers();
     let mime = headers
         .get("x-mw-mime")

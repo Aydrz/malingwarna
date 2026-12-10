@@ -8,9 +8,14 @@
 
 # MalingWarna Desktop
 
-MalingWarna is an offline Windows color grading application built with Rust and Tauri v2. Load a reference photo and it extracts tone curves, 8-channel HSL, 3-way color grading, camera calibration, and grain into Adobe Lightroom presets (`.xmp`) and 3D LUTs (`.cube`).
+[![Release v1.0.1](https://img.shields.io/badge/release-v1.0.1-cc3219)](https://github.com/Aydrz/malingwarna/releases/latest)
+[![Platform Windows 10/11 x64](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-191817)](#download-and-quick-start)
+[![License MIT](https://img.shields.io/badge/license-MIT-422818)](LICENSE)
+[![Stack Rust + Tauri v2 + React 19](https://img.shields.io/badge/stack-Rust%20%2B%20Tauri%20v2%20%2B%20React%2019-2d2a28)](docs/ARCHITECTURE.md)
 
-All image decoding, RAW preview extraction, color analysis, and file export run locally on Windows. The binary makes no network calls and ships as one portable `MalingWarna.exe` executable.
+MalingWarna is an offline Windows color grading application built with Rust and Tauri v2. Load a reference photo and it extracts tone curves, 8-channel HSL, 3-way color grading, camera calibration, and film grain into Adobe Lightroom presets (`.xmp`) and 3D LUTs (`.cube`).
+
+All image decoding, RAW preview extraction, color analysis, and file export run locally on Windows. The binary makes no external network calls and ships as one portable `MalingWarna.exe` executable.
 
 ## Interface preview
 
@@ -21,6 +26,22 @@ All image decoding, RAW preview extraction, color analysis, and file export run 
 <p align="center">
   <img src="docs/screenshots/malingwarna-light.png" alt="MalingWarna archival light interface with interactive tone curve editor and histogram silhouette" width="100%">
 </p>
+
+## Download and quick start
+
+Download the latest release (`v1.0.1`) from [GitHub Releases](https://github.com/Aydrz/malingwarna/releases/latest). Two Windows x64 packages are published alongside `SHA256SUMS.txt`:
+
+- `MalingWarna.exe`: single standalone portable executable with zero external DLL files.
+- `MalingWarna-v1.0.1-windows-x64-portable.zip`: portable archive bundling `MalingWarna.exe`, `README.md`, `CHANGELOG.md`, and `LICENSE`.
+
+Verify your download against `SHA256SUMS.txt` in PowerShell before running it:
+
+```powershell
+Get-FileHash .\MalingWarna.exe, .\MalingWarna-v1.0.1-windows-x64-portable.zip -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+```
+
+Double-click `MalingWarna.exe` on Windows 10 or Windows 11 (x64 with Microsoft Edge WebView2 Runtime installed, preinstalled on Windows 11).
 
 ## What it does
 
@@ -34,114 +55,90 @@ You can open files through the native dialog, drag them onto the window, or past
 
 ### Automatic preview proxies and zero-encode live canvas
 
-When you drop or open a photo, the Rust engine builds three lightweight working proxies in parallel using `rayon` (about 3 ms to downscale a 24 MP frame):
+When you open a photo, the Rust engine builds three working proxies in parallel using `rayon`:
 
 - 320 px JPEG thumbnails for the source sidebar
 - 720 px fast interactive proxy while dragging sliders, curves, or color wheels
 - 1080 px sharp preview that settles automatically 120 ms after you release a control
 
-Live grading frames stream from Rust to an HTML `<canvas>` as a zero-encode `MWF1` binary packet carrying both raw RGBA pixels and the 256-bin RGB/luminance histogram in a single IPC call (4 ms at 720p, 10 ms at 1080p in release builds). A single-flight coalescing scheduler prevents queued renders from piling up during rapid edits.
+Live grading frames stream from Rust to an HTML `<canvas>` as a zero-encode `MWF1` binary packet carrying both raw RGBA8 pixels and the 256-bin RGB/luminance histogram in one IPC call (about 14 to 15 ms at 720p and 22 to 28 ms at 1080p in WebView2). A single-flight coalescing scheduler prevents queued renders from piling up during rapid edits.
 
-### Grading controls and workstation themes
+### Grading controls, protection guards, and themes
 
 The inspector provides Preset Amount (`0%` to `200%`), Basic Tone, Presence, Fritsch-Carlson monotone cubic Hermite tone curves (`Luma`, `R`, `G`, `B`) with a background histogram silhouette, a single-row 8-channel HSL swatch strip, an interactive polar 3-Way Color Grading wheel, Camera Calibration, Film Grain, and Vignette.
 
-Skin-Tone Guard stays on by default, clamping Orange Hue to `-12..+12` and Orange Saturation to `-20..+18` to keep portraits natural. RAW-Safe WB keeps camera white balance at `As Shot` (`tempDelta = 0`, `tintDelta = 0`) so presets work across mixed lighting without tinting raw files.
+Two safety guards start enabled by default and can be toggled in the left source dock:
 
-The Bilah Vermilion interface pairs a color-neutral darkroom theme (`#0D0C0C` / `#121110`) and an archival light theme (`#E6E4E1` / `#F4F3F1`) with a 4-band responsive layout that adapts from desktop workstations down to narrow split windows.
+- **Skin-Tone Guard**: clamps Orange Hue to `-12..+12` and Orange Saturation to `-20..+18` so skin tones stay natural.
+- **RAW-Safe WB**: locks `Suhu` (Temperature) and `Tint` sliders to `As Shot` (`0`) so presets work across mixed lighting without forcing a fixed white balance shift on RAW files. Turn **RAW-Safe WB** off in the left source dock whenever you want to adjust Temperature and Tint manually.
+
+The Bilah Vermilion interface pairs a color-neutral darkroom theme (`#0D0C0C` / `#121110`) and an archival light theme (`#E6E4E1` / `#F4F3F1`) with a 4-band responsive layout.
 
 ### Exports and local storage
 
-- Lightroom preset (`.xmp`): Adobe Camera Raw XML (`ProcessVersion="15.4"`, `Version="17.4"`, `SupportsAmount="True"`, uppercase 32-hex `crs:UUID`, full XML escaping).
+- Lightroom preset (`.xmp`): Adobe Camera Raw XML (`ProcessVersion="15.4"`, `Version="17.4"`, `SupportsAmount="True"`, uppercase 32-hex `crs:UUID`).
 - 3D LUT (`.cube`): Adobe/Iridas format at size `17`, `33` (`35,937` RGB rows), or `65` in standard `B -> G -> R` order.
 - Comparison strip (`.png`): side-by-side `REFERENCE | BEFORE | AFTER` (or `BEFORE | AFTER` in Mode 1).
 - Direct Lightroom Classic install: writes the `.xmp` atomically into `%APPDATA%\Adobe\CameraRaw\Settings\<Group>\`.
-- Local project state: save or reload `.json` recipes anywhere, with your last 20 presets and app settings stored in `%APPDATA%\MalingWarna\`.
+- Local project state: save or reload `.json` recipes anywhere; your last 20 presets and app settings live in `%APPDATA%\MalingWarna\`.
 
 ### Standalone packaging
 
-A small C loader shim embeds Microsoft's `WebView2Loader.dll` inside `MalingWarna.exe` and extracts it on first launch to `%LOCALAPPDATA%\MalingWarna\runtime\`. You can place `MalingWarna.exe` in any folder on Windows 10 or 11 (x64) without companion DLL files.
+A small C loader shim embeds Microsoft's `WebView2Loader.dll` inside `MalingWarna.exe` and extracts it on first launch to `%LOCALAPPDATA%\MalingWarna\runtime\`. You can run `MalingWarna.exe` from any folder on Windows 10 or 11 (x64) without companion DLL files.
 
-## Quick start
+## Keyboard shortcuts and interactions
 
-1. Download `MalingWarna.exe` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/Aydrz/malingwarna/releases/latest).
-2. Verify the SHA-256 hash in PowerShell against `SHA256SUMS.txt`:
-   ```powershell
-   Get-FileHash .\MalingWarna.exe -Algorithm SHA256
-   ```
-3. Run `MalingWarna.exe` on Windows 10 or Windows 11 (x64 with Microsoft Edge WebView2 Runtime installed).
+| Action | Shortcut or gesture |
+| :--- | :--- |
+| Peek original ungraded photo | Hold `Space` anywhere outside text inputs |
+| Paste reference photo from clipboard | `Ctrl+V` |
+| Reset any slider to its default value | Double-click the slider track or label |
+| Type an exact slider value | Single-click the numeric readout (`Enter` to apply, `Esc` to cancel) |
+| Load reference or target photo | Drag and drop onto the canvas (reference) or the lower-left target slot |
+| Move split Before/After divider | Drag the handle, or focus it and press `ArrowLeft` / `ArrowRight` (`Shift` for 10% steps) |
+| Edit tone curve points | Click to add, drag to move, double-click interior point to delete, Arrow keys to nudge |
+| Reset 3-Way Color Grading wheel | Double-click the polar wheel pad, or press `Home` / `Delete` |
+| Dismiss export dialog | Press `Esc` or click outside the dialog |
+
+## Workspace packages
+
+| Package | Location | Version | Role |
+| :--- | :--- | :---: | :--- |
+| `malingwarna-core` | `crates/malingwarna-core/` | `1.0.1` | Pure Rust image decoding, RAW preview parser, color analysis, grading kernel, `MWF1` packer, `.xmp`/`.cube`/`.png` writers, and atomic local storage |
+| `malingwarna` | `src-tauri/` | `1.0.1` | Tauri v2 Windows desktop shell, 26 IPC commands, native file dialogs, and static `WebView2Loader.dll` C shim |
+| `malingwarna-desktop` | Root (`package.json`, `src/`) | `1.0.1` | React 19 + TypeScript + Tailwind CSS v4 workstation UI, `<canvas>` renderer, and offline bundled fonts |
 
 ## Building from source
 
-### Prerequisites
-
-- Rust toolchain for `x86_64-pc-windows-gnu` (`rustc`, `cargo`)
-- MinGW-w64 (`gcc`, `ar`, `windres`) on `PATH`
-- Node.js 22+ and `npm`
-
-### Space-free `CARGO_TARGET_DIR`
-
-MinGW `windres` can fail when the workspace path contains spaces (such as `C:\Projects\My App\`). Point `CARGO_TARGET_DIR` to a space-free folder before running Cargo in PowerShell:
+Install Rust (`x86_64-pc-windows-gnu`), MinGW-w64 (`gcc`, `ar`, `windres`), and Node.js 22+. Point `CARGO_TARGET_DIR` to a space-free folder if your workspace path contains spaces so MinGW `windres` succeeds:
 
 ```powershell
-$env:CARGO_TARGET_DIR = "C:\temp\malingwarna-target"
-```
-
-### Build and test commands (Windows PowerShell 5.1)
-
-```powershell
-# 1. Install frontend packages and build static assets into dist/
+# 1. Install frontend dependencies, typecheck, test, and build dist/
 npm.cmd install
+npm.cmd run typecheck
+npm.cmd test
 npm.cmd run build
 
-# 2. Run Rust core and frontend test suites
+# 2. Run all Rust workspace tests (core + desktop binary tests)
 $env:CARGO_TARGET_DIR = "C:\temp\malingwarna-target"
-cargo test -p malingwarna-core
-npm.cmd test
+cargo test --workspace
 
 # 3. Compile the standalone release binary
 $env:CARGO_TARGET_DIR = "C:\temp\malingwarna-target"
 cargo build --release -p malingwarna --bin MalingWarna
-
-# 4. Copy the portable executable to the workspace root
 Copy-Item "C:\temp\malingwarna-target\release\MalingWarna.exe" ".\MalingWarna.exe" -Force
 ```
 
-For local UI development with Vite hot reload, run Vite in one terminal:
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the live-reload development workflow and [docs/RELEASE.md](docs/RELEASE.md) for release packaging.
 
-```powershell
-npm.cmd run dev
-```
+## Documentation
 
-Then start the Tauri shell in a second terminal:
-
-```powershell
-$env:CARGO_TARGET_DIR = "C:\temp\malingwarna-target"
-cargo run -p malingwarna --bin MalingWarna --no-default-features
-```
-
-## Repository layout
-
-```text
-malingwarna/
-├── Cargo.toml                         # Cargo workspace (opt-level="s", lto=true, strip=true)
-├── crates/malingwarna-core/           # Pure Rust color engine, RAW preview extractor, XMP/CUBE/PNG I/O
-├── src-tauri/                         # Tauri v2 desktop shell, IPC commands, WebView2Loader static shim
-├── src/                               # React 19 + TypeScript + Tailwind CSS v4 workstation UI
-├── public/                            # Offline bundled fonts and static assets
-├── brand/                             # Bilah Vermilion logo kit, guidelines PDF, and design tokens
-├── docs/screenshots/                  # Dark and light interface screenshots
-├── tests/                             # Vitest frontend test suite
-├── LICENSE                            # MIT License
-└── SHA256SUMS.txt                     # SHA-256 checksum for standalone MalingWarna.exe
-```
-
-## Brand assets
-
-The Bilah Vermilion logos (SVG, PNG, web favicons, Windows app icons), design tokens, and usage rules live in [`brand/`](brand/):
-
-- Short reference (Indonesian): [Brand Guidelines (Markdown)](brand/BRAND-GUIDELINES.md)
-- Full 13-page manual (Indonesian): [MalingWarna Brand Guidelines (PDF)](brand/guidelines/malingwarna-guidelines.pdf)
+- [Architecture & IPC Reference](docs/ARCHITECTURE.md): crate boundaries, 3-tier proxy pipeline, `MWF1` wire format, all 26 Tauri IPC commands, CSP, and storage layout.
+- [Release & Packaging Guide](docs/RELEASE.md): version syncing, zero-DLL binary verification, portable ZIP creation, and GitHub Releases workflow.
+- [Changelog](CHANGELOG.md): release history and version diff links.
+- [Contributing Guide](CONTRIBUTING.md): local Windows toolchain setup, test commands, and pull request checklist.
+- [Security Policy](SECURITY.md): offline design guarantees, CSP boundaries, checksum verification, and vulnerability reporting.
+- Brand assets in [`brand/`](brand/): [Brand Guidelines (Markdown, Indonesian)](brand/BRAND-GUIDELINES.md) and [MalingWarna Brand Guidelines (PDF, Indonesian)](brand/guidelines/malingwarna-guidelines.pdf).
 
 ## Accuracy note
 

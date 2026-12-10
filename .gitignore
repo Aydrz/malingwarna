@@ -14,6 +14,7 @@ desktop.ini
 *.sqlite*
 *.exe
 *.dll
+*.zip
 *.mp4
 /brand-design/
 /brand/presentation/
