@@ -24,25 +24,12 @@ jobs:
           scope: '@aydrz'
 
       - name: Assemble package payload
+        env:
+          PKG_JSON: '{"name": "@aydrz/malingwarna", "version": "0.1.0", "description": "Offline Windows color grading desktop app extracting Lightroom .xmp presets and 3D LUT .cube files.", "license": "MIT", "homepage": "https://github.com/Aydrz/malingwarna", "repository": {"type": "git", "url": "https://github.com/Aydrz/malingwarna.git"}, "publishConfig": {"registry": "https://npm.pkg.github.com"}}'
         run: |
           mkdir -p npm-pkg
           cp README.md LICENSE npm-pkg/ && mkdir -p npm-pkg/docs && cp docs/ARCHITECTURE.md npm-pkg/docs/ || true
-          cat << 'EOF' > npm-pkg/package.json
-{
-  "name": "@aydrz/malingwarna",
-  "version": "1.0.1",
-  "description": "Offline Windows color grading desktop app extracting Lightroom .xmp presets and 3D LUT .cube files.",
-  "license": "MIT",
-  "homepage": "https://github.com/Aydrz/malingwarna",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Aydrz/malingwarna.git"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
-  }
-}
-EOF
+          node -e "require('fs').writeFileSync('npm-pkg/package.json', JSON.stringify(JSON.parse(process.env.PKG_JSON), null, 2) + '\n')"
 
       - name: Publish to GitHub Packages
         working-directory: npm-pkg
