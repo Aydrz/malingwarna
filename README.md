@@ -17,18 +17,18 @@ MalingWarna is an offline Windows color grading application built with Rust and 
 
 All image decoding, camera RAW preview extraction, color analysis, and file export run locally on Windows. The binary makes no external network calls and ships as one portable `MalingWarna.exe` executable.
 
-## Live walkthrough
+## Product showcase
 
-Captured directly from `MalingWarna.exe` v0.1.0 running on Windows WebView2:
+Produced from real `MalingWarna.exe` v0.1.0 captures and Rust engine outputs on Windows WebView2:
 
 <p align="center">
   <a href="docs/media/malingwarna-promo.mp4">
-    <img src="docs/media/malingwarna-preview.gif" alt="Live screen recording of MalingWarna.exe v0.1.0 showing Split Before/After swipe, real-time Intensity and histogram response, 3-Panel contact sheet, Light theme, and Export dialog" width="100%">
+    <img src="docs/media/malingwarna-preview.gif" alt="MalingWarna v0.1.0 launch showcase featuring live Split Before/After grading, real-time Amount and RGB histogram response, Archival Light Theme Tone Curve, 3-Panel Color Grading wheel, Export dialog, and actual exported comparison strip" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <sub>Recorded directly in <code>MalingWarna.exe</code> v0.1.0. Click the preview or open <a href="docs/media/malingwarna-promo.mp4">docs/media/malingwarna-promo.mp4</a> for the full-resolution MP4 capture.</sub>
+  <sub>23.6 s 1080p30 launch video with audio, built from real <code>MalingWarna.exe</code> v0.1.0 captures. Open <a href="docs/media/malingwarna-promo.mp4">docs/media/malingwarna-promo.mp4</a> for the full-resolution MP4 with sound.</sub>
 </p>
 
 ## Usage walkthrough
