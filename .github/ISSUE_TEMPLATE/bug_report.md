@@ -12,7 +12,7 @@ Describe what went wrong in one or two sentences.
 
 ## Environment
 
-- MalingWarna version (for example, `v1.0.1`):
+- MalingWarna version (for example, `v0.1.0`):
 - Windows version (for example, Windows 11 24H2 x64):
 - Edge WebView2 Runtime version (if known):
 - Image format(s) used (for example, JPG, PNG, Sony ARW, Canon CR3, Nikon NEF, DNG, Fuji RAF):

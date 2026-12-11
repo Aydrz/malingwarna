@@ -1,2 +1,2 @@
-4dbae3e84afb3be756744caea298d585b40b5abf5da425a23475be997690e25c  MalingWarna.exe
-e088e69ddbbaf8f9db6ffb4b081db31f88fda6b26d8b99da2ccc6665d3e6fc4e  MalingWarna-v1.0.1-windows-x64-portable.zip
+5bc82b963f4c09dac87accbba365222f23cf5cbfe7b64302dca73c72e4d0beb0  MalingWarna.exe
+6cc7f8c2bc4e87b01522763f5905abdc8bee5b6dcc4574297ca8078fe5ea63b6  MalingWarna-v0.1.0-windows-x64-portable.zip

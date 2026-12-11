@@ -1,6 +1,6 @@
 [package]
 name = "malingwarna"
-version = "1.0.1"
+version = "0.1.0"
 description = "MalingWarna Desktop - Offline Color Grading Preset & 3D LUT Studio"
 authors = ["Said Muhammad Naufal Muntazhar"]
 license = "MIT"

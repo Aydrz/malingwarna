@@ -8,7 +8,7 @@
 
 # MalingWarna Desktop
 
-[![Release v1.0.1](https://img.shields.io/badge/release-v1.0.1-cc3219)](https://github.com/Aydrz/malingwarna/releases/latest)
+[![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-cc3219)](https://github.com/Aydrz/malingwarna/releases/latest)
 [![Platform Windows 10/11 x64](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-191817)](#download-and-quick-start)
 [![License MIT](https://img.shields.io/badge/license-MIT-422818)](LICENSE)
 [![Stack Rust + Tauri v2 + React 19](https://img.shields.io/badge/stack-Rust%20%2B%20Tauri%20v2%20%2B%20React%2019-2d2a28)](docs/ARCHITECTURE.md)
@@ -29,15 +29,15 @@ All image decoding, RAW preview extraction, color analysis, and file export run 
 
 ## Download and quick start
 
-Download the latest release (`v1.0.1`) from [GitHub Releases](https://github.com/Aydrz/malingwarna/releases/latest). Two Windows x64 packages are published alongside `SHA256SUMS.txt`:
+Download the latest release (`v0.1.0`) from [GitHub Releases](https://github.com/Aydrz/malingwarna/releases/latest). Two Windows x64 packages are published alongside `SHA256SUMS.txt`:
 
 - `MalingWarna.exe`: single standalone portable executable with zero external DLL files.
-- `MalingWarna-v1.0.1-windows-x64-portable.zip`: portable archive bundling `MalingWarna.exe`, `README.md`, `CHANGELOG.md`, and `LICENSE`.
+- `MalingWarna-v0.1.0-windows-x64-portable.zip`: portable archive bundling `MalingWarna.exe`, `README.md`, `CHANGELOG.md`, and `LICENSE`.
 
 Verify your download against `SHA256SUMS.txt` in PowerShell before running it:
 
 ```powershell
-Get-FileHash .\MalingWarna.exe, .\MalingWarna-v1.0.1-windows-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\MalingWarna.exe, .\MalingWarna-v0.1.0-windows-x64-portable.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -104,9 +104,9 @@ A small C loader shim embeds Microsoft's `WebView2Loader.dll` inside `MalingWarn
 
 | Package | Location | Version | Role |
 | :--- | :--- | :---: | :--- |
-| `malingwarna-core` | `crates/malingwarna-core/` | `1.0.1` | Pure Rust image decoding, RAW preview parser, color analysis, grading kernel, `MWF1` packer, `.xmp`/`.cube`/`.png` writers, and atomic local storage |
-| `malingwarna` | `src-tauri/` | `1.0.1` | Tauri v2 Windows desktop shell, 26 IPC commands, native file dialogs, and static `WebView2Loader.dll` C shim |
-| `malingwarna-desktop` | Root (`package.json`, `src/`) | `1.0.1` | React 19 + TypeScript + Tailwind CSS v4 workstation UI, `<canvas>` renderer, and offline bundled fonts |
+| `malingwarna-core` | `crates/malingwarna-core/` | `0.1.0` | Pure Rust image decoding, RAW preview parser, color analysis, grading kernel, `MWF1` packer, `.xmp`/`.cube`/`.png` writers, and atomic local storage |
+| `malingwarna` | `src-tauri/` | `0.1.0` | Tauri v2 Windows desktop shell, 26 IPC commands, native file dialogs, and static `WebView2Loader.dll` C shim |
+| `malingwarna-desktop` | Root (`package.json`, `src/`) | `0.1.0` | React 19 + TypeScript + Tailwind CSS v4 workstation UI, `<canvas>` renderer, and offline bundled fonts |
 
 ## Building from source
 

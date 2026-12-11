@@ -6,8 +6,7 @@ Security fixes are provided for the latest minor/patch release of MalingWarna De
 
 | Version | Supported |
 | :--- | :--- |
-| `1.0.1` | Yes |
-| `1.0.0` | Upgrade to `1.0.1` |
+| `0.1.0` | Yes |
 
 ## Offline-by-design architecture
 

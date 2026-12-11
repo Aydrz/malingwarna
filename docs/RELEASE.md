@@ -57,7 +57,7 @@ objdump -p .\MalingWarna.exe | Select-String "DLL Name:"
 Bundle `MalingWarna.exe` with the user-facing docs into a clean portable archive (ignored by `.gitignore` via `*.zip`):
 
 ```powershell
-$Version = "1.0.1"
+$Version = "0.1.0"
 $ZipName = "MalingWarna-v$Version-windows-x64-portable.zip"
 $Stage = Join-Path $env:TEMP "malingwarna-release-stage"
 
@@ -101,7 +101,7 @@ Before tagging or publishing:
 After pushing the release commit to `main`, publish the GitHub Release with `gh`:
 
 ```powershell
-$Version = "1.0.1"
+$Version = "0.1.0"
 $ZipName = "MalingWarna-v$Version-windows-x64-portable.zip"
 
 gh release create "v$Version" `
