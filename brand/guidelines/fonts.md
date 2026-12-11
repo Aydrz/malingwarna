@@ -1,30 +1,30 @@
-# MalingWarna — font
+# MalingWarna Font Specifications
 
-Berkas font tidak dibundel di kit ini. Unduh dari sumber berikut sesuai lisensinya.
+Font binaries are not bundled in `brand/` kit tokens. Download from the official sources below according to their OFL-1.1 licenses.
 
-## Judul: Schibsted Grotesk
+## Display & Headings: Schibsted Grotesk
 
-- Sumber: google — https://fonts.google.com/specimen/Schibsted+Grotesk
-- Lisensi: OFL-1.1
-- Bobot: 600, 700; sumbu: wght 600
-- Jarak huruf: 0/1000 em; Huruf: apa adanya
-- Fitur: tnum
-- Cadangan: None
+- Source: Google Fonts - https://fonts.google.com/specimen/Schibsted+Grotesk
+- License: OFL-1.1
+- Weights: 600, 700 (axis `wght`)
+- Tracking: `0/1000 em`; Case: natural
+- OpenType features: `tnum`
+- Fallbacks: System sans
 
-## Teks: Schibsted Grotesk
+## Body & UI: Schibsted Grotesk
 
-- Sumber: google — https://fonts.google.com/specimen/Schibsted+Grotesk
-- Lisensi: OFL-1.1
-- Bobot: 400, 500; sumbu: wght 400
-- Jarak huruf: 0/1000 em; Huruf: apa adanya
-- Fitur: tnum
-- Cadangan: None
+- Source: Google Fonts - https://fonts.google.com/specimen/Schibsted+Grotesk
+- License: OFL-1.1
+- Weights: 400, 500 (axis `wght`)
+- Tracking: `0/1000 em`; Case: natural
+- OpenType features: `tnum`
+- Fallbacks: System sans
 
-## Mono: JetBrains Mono
+## Monospace & Controls: JetBrains Mono
 
-- Sumber: google — https://fonts.google.com/specimen/JetBrains+Mono
-- Lisensi: OFL-1.1
-- Bobot: 400, 500; sumbu: wght 500
-- Jarak huruf: 0/1000 em; Huruf: apa adanya
-- Fitur: tnum
-- Cadangan: None
+- Source: Google Fonts - https://fonts.google.com/specimen/JetBrains+Mono
+- License: OFL-1.1
+- Weights: 400, 500 (axis `wght`)
+- Tracking: `0/1000 em`; Case: natural
+- OpenType features: `tnum`
+- Fallbacks: System monospace

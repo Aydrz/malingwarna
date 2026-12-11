@@ -170,7 +170,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the live-reload development workflow 
 - [Changelog](CHANGELOG.md): release history and version diff links.
 - [Contributing Guide](CONTRIBUTING.md): local Windows toolchain setup, test commands, and pull request checklist.
 - [Security Policy](SECURITY.md): offline design guarantees, CSP boundaries, checksum verification, and vulnerability reporting.
-- Brand assets in [`brand/`](brand/): [Brand Guidelines (Markdown, Indonesian)](brand/BRAND-GUIDELINES.md) and [MalingWarna Brand Guidelines (PDF, Indonesian)](brand/guidelines/malingwarna-guidelines.pdf).
+- Brand assets in [`brand/`](brand/): [Brand Guidelines (Markdown)](brand/BRAND-GUIDELINES.md) and [MalingWarna Brand Guidelines (PDF, Indonesian)](brand/guidelines/malingwarna-guidelines.pdf).
 
 ## Accuracy note
 
