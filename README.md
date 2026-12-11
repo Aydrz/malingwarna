@@ -13,30 +13,62 @@
 [![License MIT](https://img.shields.io/badge/license-MIT-422818)](LICENSE)
 [![Stack Rust + Tauri v2 + React 19](https://img.shields.io/badge/stack-Rust%20%2B%20Tauri%20v2%20%2B%20React%2019-2d2a28)](docs/ARCHITECTURE.md)
 
-MalingWarna is an offline Windows color grading application built with Rust and Tauri v2. Load a reference photo and it extracts tone curves, 8-channel HSL, 3-way color grading, camera calibration, and film grain into Adobe Lightroom presets (`.xmp`) and 3D LUTs (`.cube`).
+MalingWarna is an offline Windows color grading application built with Rust and Tauri v2. Load a reference photo and the engine extracts tone curves, 8-channel HSL, 3-way color grading, camera calibration, and film grain into Adobe Lightroom presets (`.xmp`) and 3D LUTs (`.cube`).
 
-All image decoding, RAW preview extraction, color analysis, and file export run locally on Windows. The binary makes no external network calls and ships as one portable `MalingWarna.exe` executable.
+All image decoding, camera RAW preview extraction, color analysis, and file export run locally on Windows. The binary makes no external network calls and ships as one portable `MalingWarna.exe` executable.
 
-## Promo Video
+## Live walkthrough
+
+Captured directly from `MalingWarna.exe` v0.1.0 running on Windows WebView2:
 
 <p align="center">
-  <a href="https://github.com/Aydrz/malingwarna/releases/download/v0.1.0/malingwarna-promo.mp4">
-    <img src="docs/media/malingwarna-preview.gif" alt="MalingWarna 25-Second Promo Video Preview" width="100%" />
+  <a href="docs/media/malingwarna-promo.mp4">
+    <img src="docs/media/malingwarna-preview.gif" alt="Live screen recording of MalingWarna.exe v0.1.0 showing Split Before/After swipe, real-time Intensity and histogram response, 3-Panel contact sheet, Light theme, and Export dialog" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <sub>Auto-playing animated preview. Click the preview to watch or download the full 1080p HD MP4 with audio (<a href="https://github.com/Aydrz/malingwarna/releases/download/v0.1.0/malingwarna-promo.mp4">Direct HD MP4</a> | <a href="docs/media/malingwarna-promo.mp4">Repository MP4</a>).</sub>
+  <sub>Recorded directly in <code>MalingWarna.exe</code> v0.1.0. Click the preview or open <a href="docs/media/malingwarna-promo.mp4">docs/media/malingwarna-promo.mp4</a> for the full-resolution MP4 capture.</sub>
 </p>
 
-## Interface preview
+## Usage walkthrough
+
+### 1. Load a reference photo and optional target photo
+
+Drop a reference image onto the main canvas, click **Pilih Foto Referensi**, or paste from the clipboard (`Ctrl+V`). In single-reference mode (Mode 1), MalingWarna derives a base preset directly from the reference image.
+
+Drop a second ungraded photo into the **Foto Target** slot on the left to enter matched mode (Mode 2). MalingWarna calculates the relative color delta from `golden_cafe_ref.jpg` onto `street_portrait_raw.jpg`, then lets you inspect the result live with a draggable Before/After split divider. Turn off **RAW-Safe WB** in the left dock whenever you want to adjust Temperature (`Suhu`) and Tint manually.
 
 <p align="center">
-  <img src="docs/screenshots/malingwarna-dark.png" alt="MalingWarna neutral darkroom interface with split Before/After view and live histogram" width="100%">
+  <img src="docs/screenshots/malingwarna-dark.png" alt="MalingWarna darkroom theme showing Mode 2 Split Before/After grading on a real street portrait with live RGB histogram and Basic Tone sliders" width="100%">
 </p>
 
+### 2. Fine-tune curves, HSL, and 3-way color grading
+
+Adjust overall preset strength with **Intensitas** (`0%` to `200%`), refine **Kurva Nada** (`Luma`, `R`, `G`, `B`) directly over the photo's histogram silhouette, or switch between darkroom (`Gelap`) and archival light (`Terang`) themes from the top bar.
+
 <p align="center">
-  <img src="docs/screenshots/malingwarna-light.png" alt="MalingWarna archival light interface with interactive tone curve editor and histogram silhouette" width="100%">
+  <img src="docs/screenshots/malingwarna-light.png" alt="MalingWarna archival light theme with Split Before/After preview and interactive Luma tone curve over the live histogram silhouette" width="100%">
+</p>
+
+Switch the bottom bar from **Split** to **3 Panel** to compare `Referensi`, `Sebelum`, and `Sesudah` side by side while dialing shadows, midtones, and highlights on the polar **Color Grading** wheel.
+
+<p align="center">
+  <img src="docs/screenshots/malingwarna-3panel.png" alt="MalingWarna 3-Panel contact sheet comparing Reference, Before, and After photos alongside the interactive 3-Way Color Grading polar wheel" width="100%">
+</p>
+
+### 3. Export presets, 3D LUTs, and comparison strips
+
+Click **Ekspor** in the top-right corner to save a Lightroom `.xmp` preset, a `.cube` 3D LUT (`17`, `33`, or `65`), a `.json` recipe, or install the `.xmp` directly into `%APPDATA%\Adobe\CameraRaw\Settings\<Group>\`.
+
+<p align="center">
+  <img src="docs/screenshots/malingwarna-export.png" alt="MalingWarna export dialog with options for Lightroom .xmp, 3D LUT .cube sizes 17/33/65, 3-panel PNG strip, JSON recipe, and direct Lightroom install" width="100%">
+</p>
+
+Clicking **Simpan Banding PNG** writes a side-by-side comparison strip directly from the Rust engine:
+
+<p align="center">
+  <img src="docs/screenshots/malingwarna-comparison-strip.png" alt="Actual comparison strip PNG exported by MalingWarna showing REFERENCE, BEFORE, and AFTER photos side by side" width="100%">
 </p>
 
 ## Download and quick start
@@ -53,17 +85,13 @@ Get-FileHash .\MalingWarna.exe, .\MalingWarna-v0.1.0-windows-x64-portable.zip -A
 Get-Content .\SHA256SUMS.txt
 ```
 
-Double-click `MalingWarna.exe` on Windows 10 or Windows 11 (x64 with Microsoft Edge WebView2 Runtime installed, preinstalled on Windows 11).
+Double-click `MalingWarna.exe` on Windows 10 or Windows 11 (x64 with Microsoft Edge WebView2 Runtime, preinstalled on Windows 11).
 
-## What it does
-
-### Two grading modes
-
-In single-reference mode (Mode 1), MalingWarna analyzes one reference photo to build a base preset and 3D LUT. Add a target photo to switch to matched mode (Mode 2), where the engine computes the color delta between the reference and target so you can compare results live with a draggable Before/After divider or a 3-panel contact sheet.
+## Technical overview
 
 ### Input formats and camera RAW previews
 
-You can open files through the native dialog, drag them onto the window, or paste from the clipboard (`Ctrl+V`). Standard `JPG`, `PNG`, `WEBP`, and `TIFF` files decode directly. For camera RAW containers (`.ARW`, `.CR2`, `.CR3`, `.NEF`, `.DNG`, `.RAF`, `.ORF`, `.RW2`, `.PEF`, and `.SRW`), the pure Rust parser reads the embedded JPEG preview so large files open quickly.
+Standard `JPG`, `PNG`, `WEBP`, and `TIFF` files decode directly. For camera RAW containers (`.ARW`, `.CR2`, `.CR3`, `.NEF`, `.DNG`, `.RAF`, `.ORF`, `.RW2`, `.PEF`, and `.SRW`), the pure Rust parser reads the embedded JPEG preview so large files open quickly.
 
 ### Automatic preview proxies and zero-encode live canvas
 
@@ -73,30 +101,22 @@ When you open a photo, the Rust engine builds three working proxies in parallel 
 - 720 px fast interactive proxy while dragging sliders, curves, or color wheels
 - 1080 px sharp preview that settles automatically 120 ms after you release a control
 
-Live grading frames stream from Rust to an HTML `<canvas>` as a zero-encode `MWF1` binary packet carrying both raw RGBA8 pixels and the 256-bin RGB/luminance histogram in one IPC call (about 14 to 15 ms at 720p and 22 to 28 ms at 1080p in WebView2). A single-flight coalescing scheduler prevents queued renders from piling up during rapid edits.
+Live grading frames stream from Rust to an HTML `<canvas>` as a zero-encode `MWF1` binary packet carrying both raw RGBA8 pixels and the 256-bin RGB/luminance histogram in one IPC call (14 to 18 ms at 720p and 22 to 30 ms at 1080p in WebView2). A single-flight coalescing scheduler prevents queued renders from piling up during rapid drags.
 
-### Grading controls, protection guards, and themes
+### Protection guards
 
-The inspector provides Preset Amount (`0%` to `200%`), Basic Tone, Presence, Fritsch-Carlson monotone cubic Hermite tone curves (`Luma`, `R`, `G`, `B`) with a background histogram silhouette, a single-row 8-channel HSL swatch strip, an interactive polar 3-Way Color Grading wheel, Camera Calibration, Film Grain, and Vignette.
+Two safety guards start enabled by default in the left source dock:
 
-Two safety guards start enabled by default and can be toggled in the left source dock:
+- Skin-Tone Guard clamps Orange Hue to `-12..+12` and Orange Saturation to `-20..+18` so portraits stay natural.
+- RAW-Safe WB locks Temperature (`Suhu`) and Tint to `As Shot` (`0`) so presets work across mixed lighting without forcing a fixed white balance shift on RAW files. Toggle it off whenever you want manual white balance edits.
 
-- **Skin-Tone Guard**: clamps Orange Hue to `-12..+12` and Orange Saturation to `-20..+18` so skin tones stay natural.
-- **RAW-Safe WB**: locks `Suhu` (Temperature) and `Tint` sliders to `As Shot` (`0`) so presets work across mixed lighting without forcing a fixed white balance shift on RAW files. Turn **RAW-Safe WB** off in the left source dock whenever you want to adjust Temperature and Tint manually.
-
-The Bilah Vermilion interface pairs a color-neutral darkroom theme (`#0D0C0C` / `#121110`) and an archival light theme (`#E6E4E1` / `#F4F3F1`) with a 4-band responsive layout.
-
-### Exports and local storage
+### Exports and standalone packaging
 
 - Lightroom preset (`.xmp`): Adobe Camera Raw XML (`ProcessVersion="15.4"`, `Version="17.4"`, `SupportsAmount="True"`, uppercase 32-hex `crs:UUID`).
 - 3D LUT (`.cube`): Adobe/Iridas format at size `17`, `33` (`35,937` RGB rows), or `65` in standard `B -> G -> R` order.
 - Comparison strip (`.png`): side-by-side `REFERENCE | BEFORE | AFTER` (or `BEFORE | AFTER` in Mode 1).
-- Direct Lightroom Classic install: writes the `.xmp` atomically into `%APPDATA%\Adobe\CameraRaw\Settings\<Group>\`.
-- Local project state: save or reload `.json` recipes anywhere; your last 20 presets and app settings live in `%APPDATA%\MalingWarna\`.
-
-### Standalone packaging
-
-A small C loader shim embeds Microsoft's `WebView2Loader.dll` inside `MalingWarna.exe` and extracts it on first launch to `%LOCALAPPDATA%\MalingWarna\runtime\`. You can run `MalingWarna.exe` from any folder on Windows 10 or 11 (x64) without companion DLL files.
+- Local storage: save or reload `.json` recipes anywhere; your last 20 presets and app settings live in `%APPDATA%\MalingWarna\`.
+- Standalone executable: a small C loader shim embeds Microsoft's `WebView2Loader.dll` inside `MalingWarna.exe` and extracts it on first launch to `%LOCALAPPDATA%\MalingWarna\runtime\`, so no companion DLL files are required.
 
 ## Keyboard shortcuts and interactions
 
