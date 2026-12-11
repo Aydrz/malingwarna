@@ -17,6 +17,18 @@ MalingWarna is an offline Windows color grading application built with Rust and 
 
 All image decoding, RAW preview extraction, color analysis, and file export run locally on Windows. The binary makes no external network calls and ships as one portable `MalingWarna.exe` executable.
 
+## Promo Video
+
+<p align="center">
+  <a href="https://github.com/Aydrz/malingwarna/releases/download/v0.1.0/malingwarna-promo.mp4">
+    <img src="docs/media/malingwarna-preview.gif" alt="MalingWarna 25-Second Promo Video Preview" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Auto-playing animated preview. Click the preview to watch or download the full 1080p HD MP4 with audio (<a href="https://github.com/Aydrz/malingwarna/releases/download/v0.1.0/malingwarna-promo.mp4">Direct HD MP4</a> | <a href="docs/media/malingwarna-promo.mp4">Repository MP4</a>).</sub>
+</p>
+
 ## Interface preview
 
 <p align="center">
