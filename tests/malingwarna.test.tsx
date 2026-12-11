@@ -45,12 +45,12 @@ afterEach(() => {
 });
 
 describe("Defaults, Guards, and Curve Math", () => {
-  it("uses Bahasa Lazim default preset name and enforces Skin Guard and RAW-Safe WB", () => {
+  it("uses clean default preset name and enforces Skin Guard and RAW-Safe WB", () => {
     const raw = createDefaultRecipe({
       skinGuard: true,
       rawSafeWb: true,
     });
-    expect(raw.name).toBe("Preset Malingwarna");
+    expect(raw.name).toBe("Malingwarna Preset");
 
     raw.basic.tempDelta = 24;
     raw.basic.tintDelta = -18;
@@ -150,7 +150,7 @@ describe("CurveEditor Component", () => {
     const midPoint = screen.getByTestId("curve-point-1");
     fireEvent.focus(midPoint);
     expect(screen.getByTestId("curve-coords")).toHaveTextContent(
-      "Masuk 128 Keluar 136"
+      "In 128 Out 136"
     );
 
     fireEvent.keyDown(midPoint, { key: "ArrowUp", shiftKey: true });
@@ -167,7 +167,7 @@ describe("CurveEditor Component", () => {
     ]);
 
     fireEvent.click(screen.getByRole("tab", { name: "R" }));
-    fireEvent.click(screen.getByRole("button", { name: /Reset kurva/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Reset curve/i }));
     expect(onChange).toHaveBeenLastCalledWith("red", [
       [0, 0],
       [255, 255],
@@ -180,7 +180,7 @@ describe("ColorGradingWheel Component", () => {
     const onChange = vi.fn();
     render(
       <ColorGradingWheel
-        zoneLabel="Bayangan"
+        zoneLabel="Shadows"
         hue={210}
         sat={20}
         onChange={onChange}
@@ -217,11 +217,11 @@ describe("InspectorPanel Component", () => {
     );
 
     expect(
-      screen.getByText("Muat foto referensi untuk menyetel parameter.")
+      screen.getByText("Load a reference photo to adjust parameters.")
     ).toBeInTheDocument();
-    expect(screen.getByLabelText("Intensitas")).toBeDisabled();
+    expect(screen.getByLabelText("Amount")).toBeDisabled();
     expect(screen.getByLabelText("Exposure")).toBeDisabled();
-    expect(screen.getByRole("button", { name: /Reset ke Awal/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Reset All/i })).toBeDisabled();
   });
 
   it("supports inline numeric editing, RAW-Safe WB lock, single-row 8-swatch HSL, and ColorGradingWheel", () => {
@@ -246,15 +246,15 @@ describe("InspectorPanel Component", () => {
     );
 
     expect(screen.getByLabelText("Exposure")).not.toBeDisabled();
-    expect(screen.getByLabelText("Suhu")).toBeDisabled();
+    expect(screen.getByLabelText("Temp")).toBeDisabled();
     expect(screen.getByLabelText("Tint")).toBeDisabled();
-    expect(screen.getByText("RAW-Safe WB aktif")).toBeInTheDocument();
+    expect(screen.getByText("RAW-Safe WB on")).toBeInTheDocument();
 
-    // Click-to-type inline numeric edit on Intensitas readout
+    // Click-to-type inline numeric edit on Amount readout
     fireEvent.click(
-      screen.getByRole("button", { name: /Ubah nilai Intensitas/i })
+      screen.getByRole("button", { name: /Edit Amount value/i })
     );
-    const inlineInput = screen.getByLabelText("Ketik nilai Intensitas");
+    const inlineInput = screen.getByLabelText("Type Amount value");
     fireEvent.change(inlineInput, { target: { value: "145" } });
     fireEvent.keyDown(inlineInput, { key: "Enter" });
     expect(current.amount).toBe(145);
@@ -269,17 +269,17 @@ describe("InspectorPanel Component", () => {
       />
     );
     expect(screen.getByTestId("modified-param-count")).toHaveTextContent(
-      "1 diubah"
+      "1 edited"
     );
 
-    fireEvent.doubleClick(screen.getByLabelText("Intensitas"));
+    fireEvent.doubleClick(screen.getByLabelText("Amount"));
     expect(current.amount).toBe(100);
 
     // Single-row 8-swatch HSL strip + active channel bar
-    fireEvent.click(screen.getByRole("button", { name: /HSL 8 Kanal/i }));
-    expect(screen.getByTestId("hsl-active-channel")).toHaveTextContent("Oranye");
+    fireEvent.click(screen.getByRole("button", { name: /HSL/i }));
+    expect(screen.getByTestId("hsl-active-channel")).toHaveTextContent("Orange");
     expect(
-      screen.getByText("Skin Guard aktif: Hue -12..+12, Saturasi -20..+18")
+      screen.getByText("Skin Guard active: Hue -12..+12, Saturation -20..+18")
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: "Magenta" }));
     expect(screen.getByTestId("hsl-active-channel")).toHaveTextContent("Magenta");
@@ -287,11 +287,11 @@ describe("InspectorPanel Component", () => {
     // Color Grading includes interactive 3-way wheel
     fireEvent.click(screen.getByRole("button", { name: /Color Grading/i }));
     expect(screen.getByTestId("color-grading-wheel")).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Bayangan" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Midtone" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Highlight" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Shadows" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Midtones" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Highlights" })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Reset ke Awal/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Reset All/i }));
     expect(onReset).toHaveBeenCalledTimes(1);
   });
 });
@@ -339,7 +339,7 @@ describe("ExportDialog Component", () => {
 
     expect(
       within(dialog as HTMLElement).getByTestId("cube-size-points")
-    ).toHaveTextContent("35.937 titik warna");
+    ).toHaveTextContent("35,937 color points");
 
     fireEvent.click(
       within(dialog as HTMLElement).getByRole("button", { name: "65" })
@@ -368,13 +368,13 @@ describe("ExportDialog Component", () => {
       />
     );
     expect(screen.getByTestId("cube-size-points")).toHaveTextContent(
-      "274.625 titik warna"
+      "274,625 color points"
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Ekspor \.xmp/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Ekspor \.cube/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Ekspor Paket/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Pasang ke Lightroom/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Export \.xmp/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Export \.cube/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Export Bundle/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Install to Lightroom/i }));
 
     expect(onExportXmp).toHaveBeenCalledTimes(1);
     expect(onExportCube).toHaveBeenCalledTimes(1);
@@ -404,13 +404,13 @@ describe("App Shell, Theme Toggle, Responsive Reflow, and Copy Hygiene", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "MalingWarna" })
     ).toBeInTheDocument();
-    expect(screen.getByText("Belum ada riwayat preset")).toBeInTheDocument();
-    expect(screen.getByText("Samakan kecerahan referensi")).toBeInTheDocument();
-    expect(screen.getByText("Tahan lihat asli")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Ekspor" })).toBeDisabled();
+    expect(screen.getByText("No saved presets yet")).toBeInTheDocument();
+    expect(screen.getByText("Match reference brightness")).toBeInTheDocument();
+    expect(screen.getByText("Hold for original")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Export" })).toBeDisabled();
 
     const themeBtn = screen.getByRole("button", {
-      name: /Ganti ke tema terang/i,
+      name: /Switch to light theme/i,
     });
     await act(async () => {
       fireEvent.click(themeBtn);
@@ -418,7 +418,7 @@ describe("App Shell, Theme Toggle, Responsive Reflow, and Copy Hygiene", () => {
     });
     expect(document.documentElement.getAttribute("data-theme")).toBe("light");
     expect(
-      screen.getByRole("button", { name: /Ganti ke tema gelap/i })
+      screen.getByRole("button", { name: /Switch to dark theme/i })
     ).toBeInTheDocument();
 
     const skinSwitch = screen.getByRole("switch", { name: "Skin Guard" });
@@ -442,12 +442,12 @@ describe("App Shell, Theme Toggle, Responsive Reflow, and Copy Hygiene", () => {
     });
 
     const drawerBtn = screen.getByRole("button", {
-      name: /Buka panel sumber foto/i,
+      name: /Open photo sources panel/i,
     });
     expect(drawerBtn).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(drawerBtn);
     expect(drawerBtn).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText("Belum ada riwayat preset")).toBeInTheDocument();
+    expect(screen.getByText("No saved presets yet")).toBeInTheDocument();
 
     await act(async () => {
       Object.defineProperty(window, "innerWidth", {
@@ -461,9 +461,9 @@ describe("App Shell, Theme Toggle, Responsive Reflow, and Copy Hygiene", () => {
 
     const bottomNav = screen.getByTestId("compact-bottom-nav");
     expect(bottomNav).toBeInTheDocument();
-    fireEvent.click(within(bottomNav).getByRole("button", { name: "Inspektor" }));
+    fireEvent.click(within(bottomNav).getByRole("button", { name: "Inspector" }));
     expect(
-      screen.getByText("Muat foto referensi untuk menyetel parameter.")
+      screen.getByText("Load a reference photo to adjust parameters.")
     ).toBeInTheDocument();
   });
 });
@@ -569,13 +569,13 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
     });
 
     const bytes = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]);
-    const file = new File([bytes], "foto malam.jpg", { type: "image/jpeg" });
+    const file = new File([bytes], "night street.jpg", { type: "image/jpeg" });
     Object.defineProperty(file, "arrayBuffer", {
       value: () => Promise.resolve(bytes.buffer.slice(0)),
     });
 
     await ipcLoadReferenceBytes(file, {
-      name: "Malam",
+      name: "Night",
       group: "Malingwarna",
       skinGuard: true,
       rawSafeWb: true,
@@ -592,13 +592,13 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
     );
     expect(
       (opts as { headers: Record<string, string> }).headers["x-mw-filename"]
-    ).toBe(encodeURIComponent("foto malam.jpg"));
+    ).toBe(encodeURIComponent("night street.jpg"));
   });
 
   it("formats honest proxy metadata and renders loading/proxy labels in SourceDock", () => {
     const bigMeta: LoadedImageMeta = {
       fileName: "DSC01234.ARW",
-      sourcePath: "C:\\foto\\DSC01234.ARW",
+      sourcePath: "C:\\photos\\DSC01234.ARW",
       format: "ARW",
       isRaw: true,
       originalWidth: 6000,
@@ -630,7 +630,7 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
         rawSafeWb
         lockExposure={false}
         isAnalyzing
-        loadingMessage="Membuat pratinjau ringan..."
+        loadingMessage="Building fast preview..."
         errorMessage={null}
         history={[]}
         onPickReference={vi.fn()}
@@ -646,7 +646,7 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
       />
     );
 
-    expect(screen.getByText("Membuat pratinjau ringan...")).toBeInTheDocument();
+    expect(screen.getByText("Building fast preview...")).toBeInTheDocument();
     expect(screen.getByTestId("reference-proxy-meta")).toHaveTextContent(
       "Proxy 720/1080px"
     );
@@ -694,13 +694,13 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
         });
       }
       if (cmd === "pick_image_file") {
-        return Promise.resolve("C:\\foto\\ref.jpg");
+        return Promise.resolve("C:\\photos\\ref.jpg");
       }
       if (cmd === "load_reference_image") {
         return Promise.resolve({
           meta: {
             fileName: "ref.jpg",
-            sourcePath: "C:\\foto\\ref.jpg",
+            sourcePath: "C:\\photos\\ref.jpg",
             format: "JPG",
             isRaw: false,
             originalWidth: 4000,
@@ -750,7 +750,7 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
 
     await act(async () => {
       fireEvent.click(
-        screen.getByRole("button", { name: "Pilih Foto Referensi" })
+        screen.getByRole("button", { name: "Choose Reference Photo" })
       );
       await Promise.resolve();
       await Promise.resolve();
@@ -772,7 +772,7 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
     });
 
     // Rapid slider burst while first fast render is in flight must coalesce
-    const contrastSlider = screen.getByLabelText("Kontras");
+    const contrastSlider = screen.getByLabelText("Contrast");
     await act(async () => {
       fireEvent.change(contrastSlider, { target: { value: "10" } });
       fireEvent.change(contrastSlider, { target: { value: "20" } });
@@ -823,9 +823,9 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
     });
 
     // Editing preset name must NOT trigger any pixel re-render
-    const nameInput = screen.getByLabelText("Nama preset");
+    const nameInput = screen.getByLabelText("Preset name");
     await act(async () => {
-      fireEvent.change(nameInput, { target: { value: "Preset Senja" } });
+      fireEvent.change(nameInput, { target: { value: "Golden Dusk" } });
       vi.advanceTimersByTime(200);
       await Promise.resolve();
     });
@@ -875,13 +875,13 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
           });
         }
         if (cmd === "pick_image_file") {
-          return Promise.resolve("C:\\foto\\ref.jpg");
+          return Promise.resolve("C:\\photos\\ref.jpg");
         }
         if (cmd === "load_reference_image") {
           return Promise.resolve({
             meta: {
               fileName: "ref.jpg",
-              sourcePath: "C:\\foto\\ref.jpg",
+              sourcePath: "C:\\photos\\ref.jpg",
               format: "JPG",
               isRaw: false,
               originalWidth: 1600,
@@ -910,7 +910,7 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
           renderAttempt += 1;
           if (renderAttempt === 1) {
             return Promise.reject(
-              new Error("Render gagal karena paket pratinjau rusak.")
+              new Error("Render failed due to corrupted preview packet.")
             );
           }
           return Promise.resolve(buildMockMwf1Buffer(2, 2));
@@ -925,7 +925,7 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
 
       await act(async () => {
         fireEvent.click(
-          screen.getByRole("button", { name: "Pilih Foto Referensi" })
+          screen.getByRole("button", { name: "Choose Reference Photo" })
         );
         await Promise.resolve();
         await Promise.resolve();
@@ -935,12 +935,12 @@ describe("MWF1 Zero-Encode Binary IPC, Proxy Feedback, and Single-Flight Schedul
 
       const alert = screen.getByRole("alert");
       expect(alert).toHaveTextContent(
-        "Render gagal karena paket pratinjau rusak."
+        "Render failed due to corrupted preview packet."
       );
       expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
 
       await act(async () => {
-        fireEvent.change(screen.getByLabelText("Kontras"), {
+        fireEvent.change(screen.getByLabelText("Contrast"), {
           target: { value: "15" },
         });
         await Promise.resolve();

@@ -156,7 +156,7 @@ function analyzeCanvasRecipe(
   const satDelta = Math.round(clampNumber((meanSat - 0.34) * 75, -35, 28));
 
   const recipe = createDefaultRecipe({
-    name: options.name || "Preset Malingwarna",
+    name: options.name || "Malingwarna Preset",
     group: options.group || "Malingwarna",
     skinGuard: options.skinGuard,
     rawSafeWb: options.rawSafeWb,
@@ -255,7 +255,7 @@ async function decodeFileToCanvas(file: File): Promise<DecodedCanvasImage> {
   ]);
   if (rawExts.has(ext)) {
     throw new Error(
-      "Ekstraksi file RAW kamera memerlukan aplikasi desktop MalingWarna.exe. Pada pratinjau browser, gunakan JPG, PNG, atau WEBP."
+      "Camera RAW extraction requires the MalingWarna.exe desktop application. In browser preview, use JPG, PNG, or WEBP."
     );
   }
 
@@ -267,7 +267,7 @@ async function decodeFileToCanvas(file: File): Promise<DecodedCanvasImage> {
       el.onerror = () =>
         reject(
           new Error(
-            "Format berkas ini tidak didukung. Pilih foto JPG, PNG, atau WEBP."
+            "Unsupported file format. Please choose a JPG, PNG, or WEBP image."
           )
         );
       el.src = bitmapUrl;
@@ -287,7 +287,7 @@ async function decodeFileToCanvas(file: File): Promise<DecodedCanvasImage> {
       canvas.height = height;
       const ctx = canvas.getContext("2d");
       if (!ctx) {
-        throw new Error("Kanvas pratinjau tidak tersedia pada browser ini.");
+        throw new Error("Preview canvas is unavailable in this browser.");
       }
       ctx.drawImage(source, 0, 0, width, height);
       const imgData = ctx.getImageData(0, 0, width, height);

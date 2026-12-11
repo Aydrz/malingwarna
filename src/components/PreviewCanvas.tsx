@@ -230,18 +230,18 @@ export const PreviewCanvas = memo(function PreviewCanvas({
   }> =
     workMode === "matched"
       ? [
-          { title: "Referensi", src: referenceUrl },
-          { title: "Sebelum", src: effectiveBefore },
+          { title: "Reference", src: referenceUrl },
+          { title: "Before", src: effectiveBefore },
           {
-            title: isPeekingOriginal ? "Foto asli" : "Sesudah",
+            title: isPeekingOriginal ? "Original" : "After",
             src: effectiveBefore,
             useAfterCanvas: !isPeekingOriginal && Boolean(afterFrame),
           },
         ]
       : [
-          { title: "Referensi", src: referenceUrl },
+          { title: "Reference", src: referenceUrl },
           {
-            title: isPeekingOriginal ? "Foto asli" : "Hasil Preset",
+            title: isPeekingOriginal ? "Original" : "Preset Result",
             src: effectiveBefore,
             useAfterCanvas: !isPeekingOriginal && Boolean(afterFrame),
           },
@@ -249,7 +249,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
 
   return (
     <main
-      aria-label="Kanvas pratinjau warna"
+      aria-label="Color preview canvas"
       className="flex-1 min-w-0 flex flex-col h-full overflow-hidden"
       style={{ background: "var(--bg-canvas)" }}
     >
@@ -285,14 +285,13 @@ export const PreviewCanvas = memo(function PreviewCanvas({
                 className="text-[15px] leading-[22px] font-semibold m-0"
                 style={{ color: "var(--text-primary)" }}
               >
-                Mulai dari satu foto referensi
+                Start with a reference photo
               </h2>
               <p
                 className="text-[12px] leading-[18px] m-0"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Tarik foto ke area ini untuk mengekstrak preset Lightroom dan 3D
-                LUT.
+                Drop a photo here to extract a Lightroom preset and 3D LUT.
               </p>
             </div>
 
@@ -302,14 +301,14 @@ export const PreviewCanvas = memo(function PreviewCanvas({
               className="mw-btn-primary px-5"
             >
               <ImagePlus size={16} strokeWidth={1.5} aria-hidden="true" />
-              <span>Pilih Foto Referensi</span>
+              <span>Choose Reference Photo</span>
             </button>
 
             <div
               className="flex items-center gap-2 text-[11px] leading-[15px]"
               style={{ color: "var(--text-muted)" }}
             >
-              <span>Atau tempel clipboard dengan</span>
+              <span>Or paste from clipboard with</span>
               <kbd className="keycap">Ctrl+V</kbd>
             </div>
           </div>
@@ -335,7 +334,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
             {/* Before image anchors exact layout box so 720p fast and 1080p sharp frames never shift */}
             <img
               src={effectiveBefore ?? ""}
-              alt="Foto sebelum grading"
+              alt="Photo before grading"
               draggable={false}
               className={
                 zoomMode === "fit"
@@ -363,7 +362,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
               >
                 <AfterFrameCanvas
                   frame={afterFrame}
-                  label="Pratinjau hasil preset"
+                  label="Graded preset preview"
                   className={
                     zoomMode === "fit"
                       ? "block w-full h-full"
@@ -391,7 +390,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
                     color: "#f3f2ef",
                   }}
                 >
-                  Sebelum
+                  Before
                 </span>
                 <span
                   className="absolute top-3 right-3 px-2 py-[3px] rounded-[4px] text-[11px] leading-[14px] font-medium pointer-events-none"
@@ -400,7 +399,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
                     color: "#f3f2ef",
                   }}
                 >
-                  Sesudah
+                  After
                 </span>
               </>
             ) : (
@@ -413,7 +412,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
                   border: "1px solid var(--signal-accent)",
                 }}
               >
-                Foto asli
+                Original
               </span>
             )}
 
@@ -421,7 +420,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
               <div
                 role="slider"
                 tabIndex={0}
-                aria-label="Posisi garis pemisah sebelum dan sesudah"
+                aria-label="Before and After split divider position"
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={Math.round(splitPercent)}
@@ -523,7 +522,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
         <div className="flex items-center gap-2">
           <div
             role="group"
-            aria-label="Mode tampilan pratinjau"
+            aria-label="Preview layout mode"
             className="mw-segmented"
           >
             <button
@@ -550,7 +549,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
 
           <div
             role="group"
-            aria-label="Skala pratinjau"
+            aria-label="Preview zoom scale"
             className="mw-segmented"
           >
             <button
@@ -586,7 +585,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
               className="text-[11px] leading-[15px]"
               style={{ color: "var(--signal-accent)" }}
             >
-              Merender...
+              Rendering...
             </span>
           )}
           <div
@@ -594,7 +593,7 @@ export const PreviewCanvas = memo(function PreviewCanvas({
             style={{ color: "var(--text-muted)" }}
           >
             <kbd className="keycap">Space</kbd>
-            <span>Tahan lihat asli</span>
+            <span>Hold for original</span>
           </div>
         </div>
       </div>

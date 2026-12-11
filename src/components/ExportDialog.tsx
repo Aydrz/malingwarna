@@ -157,7 +157,7 @@ function ExportDialogImpl({
             className="text-[16px] leading-[22px] font-semibold tracking-[-0.01em] m-0"
             style={{ color: "var(--text-primary)" }}
           >
-            Ekspor Preset
+            Export Preset
           </h1>
           <button
             type="button"
@@ -169,7 +169,7 @@ function ExportDialogImpl({
                 onClose();
               }
             }}
-            aria-label="Tutup dialog ekspor"
+            aria-label="Close export dialog"
             className="mw-btn-ghost w-[32px] h-[32px] p-0"
           >
             <X size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -184,7 +184,7 @@ function ExportDialogImpl({
                 className="text-[12px] leading-[16px] font-medium"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Nama preset
+                Preset name
               </label>
               <input
                 ref={nameInputRef}
@@ -194,7 +194,7 @@ function ExportDialogImpl({
                 autoFocus
                 value={recipe.name}
                 onChange={(e) => onUpdateRecipeMeta({ name: e.target.value })}
-                placeholder="Nama preset"
+                placeholder="Preset name"
                 className="mw-input w-full"
               />
             </div>
@@ -205,7 +205,7 @@ function ExportDialogImpl({
                 className="text-[12px] leading-[16px] font-medium"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Grup preset
+                Preset group
               </label>
               <input
                 id="export-preset-group"
@@ -224,7 +224,7 @@ function ExportDialogImpl({
               className="text-[12px] leading-[16px] font-medium"
               style={{ color: "var(--text-secondary)" }}
             >
-              Profil kamera
+              Camera profile
             </label>
             <select
               id="export-camera-profile"
@@ -253,11 +253,11 @@ function ExportDialogImpl({
                 className="text-[12px] leading-[16px] font-medium"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Ukuran 3D LUT
+                3D LUT Size
               </span>
               <div
                 role="group"
-                aria-label="Ukuran 3D LUT"
+                aria-label="3D LUT Size"
                 className="mw-segmented"
               >
                 {CUBE_SIZES.map((size) => (
@@ -300,7 +300,7 @@ function ExportDialogImpl({
               />
               <span className="flex flex-col gap-0.5 min-w-0">
                 <span className="text-[12px] leading-[16px] font-medium">
-                  Ekspor .xmp
+                  Export .xmp
                 </span>
                 <span
                   className="text-[11px] leading-[14px]"
@@ -326,13 +326,13 @@ function ExportDialogImpl({
               />
               <span className="flex flex-col gap-0.5 min-w-0">
                 <span className="text-[12px] leading-[16px] font-medium">
-                  Ekspor .cube
+                  Export .cube
                 </span>
                 <span
                   className="text-[11px] leading-[14px]"
                   style={{ color: "var(--text-muted)" }}
                 >
-                  3D LUT video
+                  Video 3D LUT
                 </span>
               </span>
             </button>
@@ -352,13 +352,13 @@ function ExportDialogImpl({
               />
               <span className="flex flex-col gap-0.5 min-w-0">
                 <span className="text-[12px] leading-[16px] font-medium">
-                  Ekspor Paket
+                  Export Bundle
                 </span>
                 <span
                   className="text-[11px] leading-[14px]"
                   style={{ color: "var(--text-muted)" }}
                 >
-                  Berkas .xmp + .cube
+                  .xmp + .cube files
                 </span>
               </span>
             </button>
@@ -378,13 +378,13 @@ function ExportDialogImpl({
               />
               <span className="flex flex-col gap-0.5 min-w-0">
                 <span className="text-[12px] leading-[16px] font-medium">
-                  Simpan Banding PNG
+                  Save Comparison PNG
                 </span>
                 <span
                   className="text-[11px] leading-[14px]"
                   style={{ color: "var(--text-muted)" }}
                 >
-                  Strip 3 panel
+                  3-panel strip
                 </span>
               </span>
             </button>
@@ -401,7 +401,7 @@ function ExportDialogImpl({
               className="mw-btn-ghost flex-1"
             >
               <Save size={15} strokeWidth={1.5} aria-hidden="true" />
-              <span>Simpan Resep JSON</span>
+              <span>Save JSON Recipe</span>
             </button>
             <button
               type="button"
@@ -410,7 +410,7 @@ function ExportDialogImpl({
               className="mw-btn-ghost flex-1"
             >
               <FolderOpen size={15} strokeWidth={1.5} aria-hidden="true" />
-              <span>Buka Resep JSON</span>
+              <span>Open JSON Recipe</span>
             </button>
           </div>
         </div>
@@ -425,14 +425,14 @@ function ExportDialogImpl({
             disabled={isBusy || !isNameValid}
             className="mw-btn-primary w-full"
           >
-            <span>Pasang ke Lightroom</span>
+            <span>Install to Lightroom</span>
           </button>
 
           <p
             className="text-[11px] leading-[15px] m-0"
             style={{ color: "var(--text-muted)" }}
           >
-            Disalin otomatis ke{" "}
+            Copied automatically to{" "}
             <span className="tabular-num">
               %APPDATA%\Adobe\CameraRaw\Settings\{groupLabel}\
             </span>
@@ -485,7 +485,7 @@ function ExportDialogImpl({
                 onClick={() => onOpenFolder(feedback.folderPath!)}
                 className="mw-btn-tonal shrink-0 h-[28px] px-2 text-[11px]"
               >
-                Buka Folder
+                Open Folder
               </button>
             )}
           </div>

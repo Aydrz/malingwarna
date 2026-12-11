@@ -61,7 +61,7 @@ function AccordionSection({
             <span
               className="tabular-num text-[11px] leading-[14px] font-medium"
               style={{ color: "var(--accent-text)" }}
-              aria-label={`${modifiedCount} parameter diubah`}
+              aria-label={`${modifiedCount} parameters edited`}
             >
               {modifiedCount}
             </span>
@@ -245,10 +245,10 @@ export function InspectorPanel({
 
   const gradingZoneLabel =
     activeGradingZone === "shadow"
-      ? "Bayangan"
+      ? "Shadows"
       : activeGradingZone === "midtone"
-        ? "Midtone"
-        : "Highlight";
+        ? "Midtones"
+        : "Highlights";
   const gradingHueField =
     activeGradingZone === "shadow"
       ? "shadowHue"
@@ -270,7 +270,7 @@ export function InspectorPanel({
 
   return (
     <aside
-      aria-label="Inspektor Warna"
+      aria-label="Color Inspector"
       className="mw-inspector-container flex flex-col h-full min-h-0 shrink-0"
       style={{
         width: fullWidth ? "100%" : "var(--inspector-w)",
@@ -292,7 +292,7 @@ export function InspectorPanel({
               color: "var(--text-muted)",
             }}
           >
-            Muat foto referensi untuk menyetel parameter.
+            Load a reference photo to adjust parameters.
           </p>
         )}
 
@@ -301,7 +301,7 @@ export function InspectorPanel({
           style={{ borderTop: "1px solid var(--border-subtle)" }}
         >
           <PrecisionSlider
-            label="Intensitas"
+            label="Amount"
             value={recipe.amount}
             min={0}
             max={200}
@@ -317,7 +317,7 @@ export function InspectorPanel({
 
       <div className="flex-1 min-h-0 overflow-y-auto mw-scroll">
         <AccordionSection
-          title="Nada Dasar"
+          title="Basic"
           modifiedCount={sectionCounts.basic}
           isOpen={openSections.basic}
           onToggle={() => toggleSection("basic")}
@@ -334,7 +334,7 @@ export function InspectorPanel({
             disabled={controlsDisabled}
             hint={
               recipe.lockExposure
-                ? "Kecerahan dihitung otomatis dari referensi"
+                ? "Brightness matched from reference"
                 : undefined
             }
             onChange={(v) => updateBasic("exposure", Number(v.toFixed(2)))}
@@ -356,12 +356,12 @@ export function InspectorPanel({
                   className="text-[11px] leading-[15px]"
                   style={{ color: "var(--text-muted)" }}
                 >
-                  RAW-Safe WB aktif
+                  RAW-Safe WB on
                 </span>
               )}
             </div>
             <PrecisionSlider
-              label="Suhu"
+              label="Temp"
               value={recipe.basic.tempDelta}
               min={-100}
               max={100}
@@ -389,7 +389,7 @@ export function InspectorPanel({
             style={{ borderTop: "1px solid var(--border-subtle)" }}
           >
             <PrecisionSlider
-              label="Kontras"
+              label="Contrast"
               value={recipe.basic.contrast}
               min={-100}
               max={100}
@@ -398,7 +398,7 @@ export function InspectorPanel({
               onChange={(v) => updateBasic("contrast", Math.round(v))}
             />
             <PrecisionSlider
-              label="Highlight"
+              label="Highlights"
               value={recipe.basic.highlights}
               min={-100}
               max={100}
@@ -407,7 +407,7 @@ export function InspectorPanel({
               onChange={(v) => updateBasic("highlights", Math.round(v))}
             />
             <PrecisionSlider
-              label="Bayangan"
+              label="Shadows"
               value={recipe.basic.shadows}
               min={-100}
               max={100}
@@ -416,7 +416,7 @@ export function InspectorPanel({
               onChange={(v) => updateBasic("shadows", Math.round(v))}
             />
             <PrecisionSlider
-              label="Putih"
+              label="Whites"
               value={recipe.basic.whites}
               min={-100}
               max={100}
@@ -425,7 +425,7 @@ export function InspectorPanel({
               onChange={(v) => updateBasic("whites", Math.round(v))}
             />
             <PrecisionSlider
-              label="Hitam"
+              label="Blacks"
               value={recipe.basic.blacks}
               min={-100}
               max={100}
@@ -443,10 +443,10 @@ export function InspectorPanel({
               className="block text-[11px] leading-[15px] font-medium mb-0.5"
               style={{ color: "var(--text-secondary)" }}
             >
-              Tekstur & Warna
+              Presence
             </span>
             <PrecisionSlider
-              label="Tekstur"
+              label="Texture"
               value={recipe.presence.texture}
               min={-100}
               max={100}
@@ -455,7 +455,7 @@ export function InspectorPanel({
               onChange={(v) => updatePresence("texture", Math.round(v))}
             />
             <PrecisionSlider
-              label="Kejernihan"
+              label="Clarity"
               value={recipe.presence.clarity}
               min={-100}
               max={100}
@@ -482,7 +482,7 @@ export function InspectorPanel({
               onChange={(v) => updatePresence("vibrance", Math.round(v))}
             />
             <PrecisionSlider
-              label="Saturasi"
+              label="Saturation"
               value={recipe.presence.saturation}
               min={-100}
               max={100}
@@ -494,7 +494,7 @@ export function InspectorPanel({
         </AccordionSection>
 
         <AccordionSection
-          title="Kurva Nada"
+          title="Tone Curve"
           modifiedCount={sectionCounts.curve}
           isOpen={openSections.curve}
           onToggle={() => toggleSection("curve")}
@@ -508,14 +508,14 @@ export function InspectorPanel({
         </AccordionSection>
 
         <AccordionSection
-          title="HSL 8 Kanal"
+          title="HSL"
           modifiedCount={sectionCounts.hsl}
           isOpen={openSections.hsl}
           onToggle={() => toggleSection("hsl")}
         >
           <div
             role="tablist"
-            aria-label="Kanal HSL"
+            aria-label="HSL channels"
             className="grid grid-cols-8 gap-[3px] mb-2"
           >
             {HSL_BAND_LIST.map((band) => {
@@ -588,7 +588,7 @@ export function InspectorPanel({
                 border: "1px solid var(--border-subtle)",
               }}
             >
-              Skin Guard aktif: Hue -12..+12, Saturasi -20..+18
+              Skin Guard active: Hue -12..+12, Saturation -20..+18
             </p>
           )}
 
@@ -602,7 +602,7 @@ export function InspectorPanel({
             onChange={(v) => updateHsl(activeHslBand, "hue", v)}
           />
           <PrecisionSlider
-            label="Saturasi"
+            label="Saturation"
             value={currentHsl.sat}
             min={isSkinGuardedOrange ? SKIN_GUARD_LIMITS.orangeSatMin : -100}
             max={isSkinGuardedOrange ? SKIN_GUARD_LIMITS.orangeSatMax : 100}
@@ -611,7 +611,7 @@ export function InspectorPanel({
             onChange={(v) => updateHsl(activeHslBand, "sat", v)}
           />
           <PrecisionSlider
-            label="Luminansi"
+            label="Luminance"
             value={currentHsl.lum}
             min={-100}
             max={100}
@@ -629,14 +629,14 @@ export function InspectorPanel({
         >
           <div
             role="tablist"
-            aria-label="Zona Color Grading"
+            aria-label="Color Grading zones"
             className="mw-segmented w-full mb-1"
           >
             {(
               [
-                { key: "shadow", label: "Bayangan" },
-                { key: "midtone", label: "Midtone" },
-                { key: "highlight", label: "Highlight" },
+                { key: "shadow", label: "Shadows" },
+                { key: "midtone", label: "Midtones" },
+                { key: "highlight", label: "Highlights" },
               ] as const
             ).map((zone) => (
               <button
@@ -672,7 +672,7 @@ export function InspectorPanel({
             onChange={(v) => updateGrading(gradingHueField, Math.round(v))}
           />
           <PrecisionSlider
-            label="Saturasi"
+            label="Saturation"
             value={recipe.colorGrading[gradingSatField]}
             min={0}
             max={100}
@@ -681,7 +681,7 @@ export function InspectorPanel({
             onChange={(v) => updateGrading(gradingSatField, Math.round(v))}
           />
           <PrecisionSlider
-            label="Luminansi"
+            label="Luminance"
             value={recipe.colorGrading[gradingLumField]}
             min={-100}
             max={100}
@@ -716,7 +716,7 @@ export function InspectorPanel({
         </AccordionSection>
 
         <AccordionSection
-          title="Kalibrasi"
+          title="Calibration"
           modifiedCount={sectionCounts.calibration}
           isOpen={openSections.calibration}
           onToggle={() => toggleSection("calibration")}
@@ -731,7 +731,7 @@ export function InspectorPanel({
             onChange={(v) => updateCalibration("shadowTint", Math.round(v))}
           />
           <PrecisionSlider
-            label="Merah Hue"
+            label="Red Hue"
             value={recipe.calibration.redHue}
             min={-100}
             max={100}
@@ -740,7 +740,7 @@ export function InspectorPanel({
             onChange={(v) => updateCalibration("redHue", Math.round(v))}
           />
           <PrecisionSlider
-            label="Merah Sat"
+            label="Red Sat"
             value={recipe.calibration.redSat}
             min={-100}
             max={100}
@@ -749,7 +749,7 @@ export function InspectorPanel({
             onChange={(v) => updateCalibration("redSat", Math.round(v))}
           />
           <PrecisionSlider
-            label="Hijau Hue"
+            label="Green Hue"
             value={recipe.calibration.greenHue}
             min={-100}
             max={100}
@@ -758,7 +758,7 @@ export function InspectorPanel({
             onChange={(v) => updateCalibration("greenHue", Math.round(v))}
           />
           <PrecisionSlider
-            label="Hijau Sat"
+            label="Green Sat"
             value={recipe.calibration.greenSat}
             min={-100}
             max={100}
@@ -767,7 +767,7 @@ export function InspectorPanel({
             onChange={(v) => updateCalibration("greenSat", Math.round(v))}
           />
           <PrecisionSlider
-            label="Biru Hue"
+            label="Blue Hue"
             value={recipe.calibration.blueHue}
             min={-100}
             max={100}
@@ -776,7 +776,7 @@ export function InspectorPanel({
             onChange={(v) => updateCalibration("blueHue", Math.round(v))}
           />
           <PrecisionSlider
-            label="Biru Sat"
+            label="Blue Sat"
             value={recipe.calibration.blueSat}
             min={-100}
             max={100}
@@ -787,13 +787,13 @@ export function InspectorPanel({
         </AccordionSection>
 
         <AccordionSection
-          title="Efek"
+          title="Effects"
           modifiedCount={sectionCounts.effects}
           isOpen={openSections.effects}
           onToggle={() => toggleSection("effects")}
         >
           <PrecisionSlider
-            label="Jumlah Grain"
+            label="Grain Amount"
             value={recipe.effects.grainAmount}
             min={0}
             max={100}
@@ -802,7 +802,7 @@ export function InspectorPanel({
             onChange={(v) => updateEffects("grainAmount", Math.round(v))}
           />
           <PrecisionSlider
-            label="Ukuran Grain"
+            label="Grain Size"
             value={recipe.effects.grainSize}
             min={0}
             max={100}
@@ -811,7 +811,7 @@ export function InspectorPanel({
             onChange={(v) => updateEffects("grainSize", Math.round(v))}
           />
           <PrecisionSlider
-            label="Frekuensi Grain"
+            label="Grain Roughness"
             value={recipe.effects.grainFrequency}
             min={0}
             max={100}
@@ -832,7 +832,7 @@ export function InspectorPanel({
             className="text-[11px] leading-[15px] m-0 pt-2"
             style={{ color: "var(--text-muted)" }}
           >
-            Grain dan Vignette ditulis ke .xmp, tidak masuk ke 3D LUT .cube.
+            Grain and Vignette are written to .xmp only, not baked into 3D LUT .cube.
           </p>
         </AccordionSection>
       </div>
@@ -846,7 +846,7 @@ export function InspectorPanel({
           style={{ color: "var(--text-muted)" }}
           data-testid="modified-param-count"
         >
-          {sectionCounts.total} diubah
+          {sectionCounts.total} edited
         </span>
 
         <button
@@ -856,7 +856,7 @@ export function InspectorPanel({
           className="mw-btn-ghost mw-btn-ghost-danger h-[32px] px-2.5"
         >
           <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" />
-          <span>Reset ke Awal</span>
+          <span>Reset All</span>
         </button>
       </footer>
     </aside>

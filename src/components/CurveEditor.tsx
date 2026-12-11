@@ -252,7 +252,7 @@ export const CurveEditor = memo(function CurveEditor({
     <div className="flex flex-col gap-3">
       <div
         role="tablist"
-        aria-label="Kanal kurva nada"
+        aria-label="Tone curve channels"
         className="mw-segmented w-full"
       >
         {CHANNELS.map((ch) => {
@@ -298,7 +298,7 @@ export const CurveEditor = memo(function CurveEditor({
             style={{ cursor: disabled ? "not-allowed" : "crosshair" }}
             onClick={handleCanvasClick}
             data-testid="curve-editor-svg"
-            aria-label={`Editor kurva ${activeMeta.label}`}
+            aria-label={`${activeMeta.label} curve editor`}
           >
             <g transform={`translate(${PLOT_PAD}, ${PLOT_PAD})`}>
               {silhouettePath && (
@@ -374,7 +374,7 @@ export const CurveEditor = memo(function CurveEditor({
                       data-testid={`curve-point-${index}`}
                       tabIndex={disabled ? -1 : 0}
                       role="slider"
-                      aria-label={`Titik kurva ${index + 1}, Masuk ${x}, Keluar ${y}`}
+                      aria-label={`Curve point ${index + 1}, In ${x}, Out ${y}`}
                       aria-valuemin={0}
                       aria-valuemax={255}
                       aria-valuenow={y}
@@ -416,7 +416,7 @@ export const CurveEditor = memo(function CurveEditor({
           style={{ color: "var(--text-secondary)" }}
           data-testid="curve-coords"
         >
-          Masuk {selectedPoint[0]} &nbsp; Keluar {selectedPoint[1]}
+          In {selectedPoint[0]} &nbsp; Out {selectedPoint[1]}
         </span>
 
         <button
@@ -426,7 +426,7 @@ export const CurveEditor = memo(function CurveEditor({
           className="mw-btn-ghost h-[28px] px-2"
         >
           <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" />
-          <span>Reset kurva</span>
+          <span>Reset curve</span>
         </button>
       </div>
     </div>

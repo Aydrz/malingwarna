@@ -67,7 +67,7 @@ function resolveViewportBand(width: number): ViewportBand {
 function extractErrorMessage(err: unknown): string {
   if (typeof err === "string" && err.trim().length > 0) return err;
   if (err instanceof Error && err.message.trim().length > 0) return err.message;
-  return "Proses gagal dijalankan. Periksa berkas lalu coba lagi.";
+  return "Operation failed. Check the file and try again.";
 }
 
 function sanitizeFileStem(name: string): string {
@@ -75,7 +75,7 @@ function sanitizeFileStem(name: string): string {
     .trim()
     .replace(/[<>:"/\\|?*]+/g, "_")
     .replace(/\s+/g, "_");
-  return cleaned.length > 0 ? cleaned : "Preset_Malingwarna";
+  return cleaned.length > 0 ? cleaned : "Malingwarna_Preset";
 }
 
 function getParentFolder(filePath: string | null | undefined): string | null {
@@ -275,7 +275,7 @@ export function App() {
     (overrides?: Partial<AnalyzeOptions>): AnalyzeOptions => {
       const cur = latestRecipeRef.current;
       return {
-        name: overrides?.name ?? (cur.name.trim() || "Preset Malingwarna"),
+        name: overrides?.name ?? (cur.name.trim() || "Malingwarna Preset"),
         group: overrides?.group ?? (cur.group.trim() || "Malingwarna"),
         skinGuard: overrides?.skinGuard ?? cur.skinGuard,
         rawSafeWb: overrides?.rawSafeWb ?? cur.rawSafeWb,
@@ -327,7 +327,7 @@ export function App() {
           window.clearTimeout(slowTimerRef.current);
           slowTimerRef.current = null;
         }
-        console.error("[MalingWarna] Gagal merender pratinjau:", err);
+        console.error("[MalingWarna] Preview render failed:", err);
         if (renderEpochRef.current === epoch) {
           setIsRenderingSlow(false);
           hadRenderErrorRef.current = true;
@@ -456,7 +456,7 @@ export function App() {
   const loadReferenceFromPath = useCallback(
     async (path: string) => {
       setIsAnalyzing(true);
-      setLoadingMessage("Membuat pratinjau ringan...");
+      setLoadingMessage("Building fast preview...");
       setDockError(null);
       try {
         const res = await ipcLoadReferencePath(path, buildAnalyzeOptions());
@@ -474,7 +474,7 @@ export function App() {
   const loadReferenceFromFile = useCallback(
     async (file: File) => {
       setIsAnalyzing(true);
-      setLoadingMessage("Membuat pratinjau ringan...");
+      setLoadingMessage("Building fast preview...");
       setDockError(null);
       try {
         const res = await ipcLoadReferenceBytes(file, buildAnalyzeOptions());
@@ -492,7 +492,7 @@ export function App() {
   const loadTargetFromPath = useCallback(
     async (path: string) => {
       setIsAnalyzing(true);
-      setLoadingMessage("Membuat pratinjau ringan...");
+      setLoadingMessage("Building fast preview...");
       setDockError(null);
       try {
         const res = await ipcLoadTargetPath(path, buildAnalyzeOptions());
@@ -510,7 +510,7 @@ export function App() {
   const loadTargetFromFile = useCallback(
     async (file: File) => {
       setIsAnalyzing(true);
-      setLoadingMessage("Membuat pratinjau ringan...");
+      setLoadingMessage("Building fast preview...");
       setDockError(null);
       try {
         const res = await ipcLoadTargetBytes(file, buildAnalyzeOptions());
@@ -527,7 +527,7 @@ export function App() {
 
   const handlePickReference = useCallback(async () => {
     if (isTauriRuntime()) {
-      const selected = await ipcPickImageFile("Pilih Foto Referensi");
+      const selected = await ipcPickImageFile("Choose Reference Photo");
       if (selected) {
         await loadReferenceFromPath(selected);
       }
@@ -538,7 +538,7 @@ export function App() {
 
   const handlePickTarget = useCallback(async () => {
     if (isTauriRuntime()) {
-      const selected = await ipcPickImageFile("Pilih Foto Target");
+      const selected = await ipcPickImageFile("Choose Target Photo");
       if (selected) {
         await loadTargetFromPath(selected);
       }
@@ -549,7 +549,7 @@ export function App() {
 
   const handleClearTarget = useCallback(async () => {
     setIsAnalyzing(true);
-    setLoadingMessage("Menganalisis warna foto...");
+    setLoadingMessage("Analyzing photo colors...");
     setDockError(null);
     try {
       const next = await ipcClearTargetImage(buildAnalyzeOptions());
@@ -584,7 +584,7 @@ export function App() {
     async (overrides?: Partial<AnalyzeOptions>) => {
       if (!referenceMetaRef.current) return;
       setIsAnalyzing(true);
-      setLoadingMessage("Menganalisis warna foto...");
+      setLoadingMessage("Analyzing photo colors...");
       setDockError(null);
       try {
         const next = await ipcReanalyzeRecipe(buildAnalyzeOptions(overrides));
@@ -777,10 +777,10 @@ export function App() {
           kind === "png" ? `${stem}_compare.png` : `${stem}.${ext}`;
         const title =
           kind === "xmp"
-            ? "Simpan Preset Lightroom (.xmp)"
+            ? "Save Lightroom Preset (.xmp)"
             : kind === "cube"
-              ? "Simpan 3D LUT (.cube)"
-              : "Simpan Strip Banding (.png)";
+              ? "Save 3D LUT (.cube)"
+              : "Save Comparison Strip (.png)";
 
         const savePath = await ipcPickSavePath({
           defaultName,
@@ -810,7 +810,7 @@ export function App() {
           res.xmpPath ?? res.cubePath ?? res.previewStripPath ?? savePath;
         setExportFeedback({
           kind: "success",
-          message: `Preset tersimpan di ${savedTarget}.`,
+          message: `Preset saved to ${savedTarget}.`,
           folderPath: savedTarget,
         });
         await refreshHistory();
@@ -831,7 +831,7 @@ export function App() {
     setExportFeedback(null);
     try {
       const folder = await ipcPickFolder(
-        "Pilih Folder Ekspor Paket",
+        "Choose Bundle Export Folder",
         settingsRef.current.lastExportDir
       );
       if (!folder) {
@@ -850,7 +850,7 @@ export function App() {
       });
       setExportFeedback({
         kind: "success",
-        message: `Paket .xmp dan .cube (${res.cubeRows ?? 35937} baris) tersimpan di ${folder}.`,
+        message: `Exported .xmp and .cube (${res.cubeRows ?? 35937} rows) to ${folder}.`,
         folderPath: res.xmpPath ?? folder,
       });
       await refreshHistory();
@@ -872,7 +872,7 @@ export function App() {
       setExportFeedback({
         kind: "success",
         message:
-          "Preset terpasang di Lightroom. Mulai ulang Lightroom jika belum muncul.",
+          "Preset installed to Lightroom. Restart Lightroom if it does not appear right away.",
         folderPath: res.installedPath,
       });
       await refreshHistory();
@@ -901,7 +901,7 @@ export function App() {
       URL.revokeObjectURL(url);
       setExportFeedback({
         kind: "success",
-        message: `Resep ${stem}.json diunduh.`,
+        message: `Downloaded recipe ${stem}.json.`,
       });
       return;
     }
@@ -912,7 +912,7 @@ export function App() {
       const savePath = await ipcPickSavePath({
         defaultName: `${stem}.json`,
         extension: "json",
-        title: "Simpan Resep MalingWarna (.json)",
+        title: "Save MalingWarna Recipe (.json)",
         initialDir: settingsRef.current.lastExportDir,
       });
       if (!savePath) {
@@ -922,7 +922,7 @@ export function App() {
       await ipcSaveRecipeJson(savePath, curRecipe);
       setExportFeedback({
         kind: "success",
-        message: `Resep JSON tersimpan di ${savePath}.`,
+        message: `JSON recipe saved to ${savePath}.`,
         folderPath: savePath,
       });
     } catch (err) {
@@ -944,7 +944,7 @@ export function App() {
     setExportBusy(true);
     setExportFeedback(null);
     try {
-      const path = await ipcPickRecipeFile("Buka Resep MalingWarna (.json)");
+      const path = await ipcPickRecipeFile("Open MalingWarna Recipe (.json)");
       if (!path) {
         setExportBusy(false);
         return;
@@ -956,7 +956,7 @@ export function App() {
       requestRender(guarded, "sharp");
       setExportFeedback({
         kind: "success",
-        message: `Resep ${guarded.name} berhasil dimuat.`,
+        message: `Loaded recipe ${guarded.name}.`,
       });
     } catch (err) {
       setExportFeedback({
@@ -982,11 +982,11 @@ export function App() {
         requestRender(merged, "sharp");
         setExportFeedback({
           kind: "success",
-          message: `Resep ${merged.name} berhasil dimuat.`,
+          message: `Loaded recipe ${merged.name}.`,
         });
       } catch {
         setDockError(
-          "Berkas JSON resep tidak valid. Pilih berkas resep MalingWarna yang benar."
+          "Invalid JSON recipe file. Please choose a valid MalingWarna recipe."
         );
       }
     },
@@ -1197,11 +1197,11 @@ export function App() {
                   borderRight: "1px solid var(--border-subtle)",
                 }}
               >
-                <span className="text-[12px] font-semibold">Sumber Foto</span>
+                <span className="text-[12px] font-semibold">Photo Sources</span>
                 <button
                   type="button"
                   onClick={() => setSourceDrawerOpen(false)}
-                  aria-label="Tutup panel sumber foto"
+                  aria-label="Close photo sources panel"
                   className="mw-btn-ghost w-[28px] h-[28px] p-0"
                 >
                   <X size={15} strokeWidth={1.5} aria-hidden="true" />
@@ -1268,7 +1268,7 @@ export function App() {
 
       {viewportBand === "compact" && (
         <nav
-          aria-label="Navigasi panel kerja"
+          aria-label="Workspace panel navigation"
           className="mw-bottom-nav"
           data-testid="compact-bottom-nav"
         >
@@ -1280,7 +1280,7 @@ export function App() {
             className="mw-bottom-tab"
           >
             <FolderInput size={16} strokeWidth={1.5} aria-hidden="true" />
-            <span>Sumber</span>
+            <span>Sources</span>
           </button>
           <button
             type="button"
@@ -1290,7 +1290,7 @@ export function App() {
             className="mw-bottom-tab"
           >
             <Eye size={16} strokeWidth={1.5} aria-hidden="true" />
-            <span>Kanvas</span>
+            <span>Canvas</span>
           </button>
           <button
             type="button"
@@ -1300,7 +1300,7 @@ export function App() {
             className="mw-bottom-tab"
           >
             <SlidersHorizontal size={16} strokeWidth={1.5} aria-hidden="true" />
-            <span>Inspektor</span>
+            <span>Inspector</span>
           </button>
         </nav>
       )}

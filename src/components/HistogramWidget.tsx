@@ -68,7 +68,7 @@ export const HistogramWidget = memo(function HistogramWidget({ histogram, hasIma
   }, [histogram, hasImage]);
 
   return (
-    <section aria-label="Histogram RGB dan Luminansi" className="px-4 py-3">
+    <section aria-label="RGB and Luminance Histogram" className="px-4 py-3">
       <div className="flex items-center justify-between h-[20px] mb-2">
         <h2
           className="text-[13px] leading-[18px] font-semibold m-0"
@@ -87,14 +87,14 @@ export const HistogramWidget = memo(function HistogramWidget({ histogram, hasIma
             }}
             title={
               computed?.shadowClip
-                ? "Ada piksel bayangan terpotong di titik hitam"
-                : "Bayangan aman"
+                ? "Shadow pixels clipped at black point"
+                : "Shadows safe"
             }
           >
             {computed?.shadowClip && (
               <TriangleAlert size={12} strokeWidth={1.75} aria-hidden="true" />
             )}
-            <span>Bayangan</span>
+            <span>Shadows</span>
           </span>
           <span
             className="inline-flex items-center gap-1"
@@ -105,14 +105,14 @@ export const HistogramWidget = memo(function HistogramWidget({ histogram, hasIma
             }}
             title={
               computed?.highlightClip
-                ? "Ada piksel highlight terpotong di titik putih"
-                : "Highlight aman"
+                ? "Highlight pixels clipped at white point"
+                : "Highlights safe"
             }
           >
             {computed?.highlightClip && (
               <TriangleAlert size={12} strokeWidth={1.75} aria-hidden="true" />
             )}
-            <span>Highlight</span>
+            <span>Highlights</span>
           </span>
         </div>
       </div>
@@ -131,8 +131,8 @@ export const HistogramWidget = memo(function HistogramWidget({ histogram, hasIma
           role="img"
           aria-label={
             computed
-              ? "Grafik histogram RGB dan Luma aktif"
-              : "Histogram kosong, belum ada foto"
+              ? "Active RGB and Luma histogram chart"
+              : "Empty histogram, no photo loaded"
           }
         >
           <line
@@ -261,7 +261,7 @@ export const HistogramWidget = memo(function HistogramWidget({ histogram, hasIma
               className="text-[11px] leading-[15px]"
               style={{ color: "var(--text-muted)" }}
             >
-              Muat foto untuk melihat histogram
+              Load a photo to view histogram
             </span>
           </div>
         )}

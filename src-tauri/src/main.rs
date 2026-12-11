@@ -17,9 +17,9 @@ mod tests {
     fn test_recipe_json_roundtrip_and_mwf1_exposure_shift() {
         let json = r#"{
             "uuid": "0123456789ABCDEF0123456789ABCDEF",
-            "name": "Preset Uji",
+            "name": "Test Preset",
             "group": "Malingwarna",
-            "description": "Uji IPC",
+            "description": "IPC Test",
             "cameraProfile": "Adobe Color",
             "convertToGrayscale": false,
             "rawSafeWb": true,

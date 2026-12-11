@@ -124,11 +124,11 @@ export const ColorGradingWheel = memo(function ColorGradingWheel({
           role="slider"
           tabIndex={disabled ? -1 : 0}
           aria-disabled={disabled}
-          aria-label={`Roda warna ${zoneLabel}`}
+          aria-label={`${zoneLabel} color wheel`}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={safeSat}
-          aria-valuetext={`Hue ${safeHue} derajat, Saturasi ${safeSat}%`}
+          aria-valuetext={`Hue ${safeHue} degrees, Saturation ${safeSat}%`}
           data-testid="color-grading-wheel"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -222,7 +222,7 @@ export const ColorGradingWheel = memo(function ColorGradingWheel({
           onClick={() => onChange(0, 0)}
           className="mw-btn-ghost h-[26px] px-2 self-start -ml-2 text-[11px]"
         >
-          Reset zona
+          Reset zone
         </button>
       </div>
     </div>

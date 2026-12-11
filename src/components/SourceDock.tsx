@@ -156,7 +156,7 @@ export const SourceDock = memo(function SourceDock({
 
   return (
     <aside
-      aria-label="Sumber foto dan opsi analisis"
+      aria-label="Photo sources and analysis options"
       className="flex flex-col gap-4 px-4 py-3.5 h-full overflow-y-auto shrink-0 mw-scroll"
       style={{
         width: fullWidth ? "100%" : "var(--dock-w)",
@@ -170,14 +170,14 @@ export const SourceDock = memo(function SourceDock({
             className="text-[13px] leading-[18px] font-semibold m-0"
             style={{ color: "var(--text-primary)" }}
           >
-            Foto Referensi
+            Reference Photo
           </h2>
           <button
             type="button"
             onClick={onPickReference}
             className="mw-btn-ghost mw-btn-ghost-accent h-[26px] px-1.5"
           >
-            {referenceMeta ? "Ganti" : "Pilih"}
+            {referenceMeta ? "Replace" : "Browse"}
           </button>
         </div>
 
@@ -193,7 +193,7 @@ export const SourceDock = memo(function SourceDock({
           >
             <img
               src={referenceThumbUrl}
-              alt={`Foto referensi ${referenceMeta.fileName}`}
+              alt={`Reference photo ${referenceMeta.fileName}`}
               width={232}
               height={104}
               className="w-full h-[104px] object-cover rounded-[6px] block transition-colors"
@@ -252,13 +252,13 @@ export const SourceDock = memo(function SourceDock({
               className="text-[12px] leading-[16px] font-medium"
               style={{ color: "var(--text-primary)" }}
             >
-              Tarik foto referensi
+              Drop reference photo
             </span>
             <span
               className="text-[11px] leading-[15px]"
               style={{ color: "var(--text-muted)" }}
             >
-              Klik pilih berkas atau Ctrl+V
+              Click to browse or press Ctrl+V
             </span>
           </button>
         )}
@@ -270,7 +270,7 @@ export const SourceDock = memo(function SourceDock({
             className="text-[13px] leading-[18px] font-semibold m-0"
             style={{ color: "var(--text-primary)" }}
           >
-            Foto Target
+            Target Photo
           </h2>
           {targetMeta ? (
             <button
@@ -279,7 +279,7 @@ export const SourceDock = memo(function SourceDock({
               className="mw-btn-ghost mw-btn-ghost-danger h-[26px] px-1.5"
             >
               <Trash2 size={14} strokeWidth={1.5} aria-hidden="true" />
-              <span>Hapus</span>
+              <span>Remove</span>
             </button>
           ) : (
             <button
@@ -287,7 +287,7 @@ export const SourceDock = memo(function SourceDock({
               onClick={onPickTarget}
               className="mw-btn-ghost mw-btn-ghost-accent h-[26px] px-1.5"
             >
-              Pilih
+              Browse
             </button>
           )}
         </div>
@@ -304,7 +304,7 @@ export const SourceDock = memo(function SourceDock({
           >
             <img
               src={targetThumbUrl}
-              alt={`Foto target ${targetMeta.fileName}`}
+              alt={`Target photo ${targetMeta.fileName}`}
               width={232}
               height={104}
               className="w-full h-[104px] object-cover rounded-[6px] block transition-colors"
@@ -358,13 +358,13 @@ export const SourceDock = memo(function SourceDock({
               className="text-[12px] leading-[16px] font-medium"
               style={{ color: "var(--text-primary)" }}
             >
-              Tambah foto target
+              Add target photo
             </span>
             <span
               className="text-[11px] leading-[15px]"
               style={{ color: "var(--text-muted)" }}
             >
-              JPG, PNG, WEBP, TIFF, atau RAW
+              JPG, PNG, WEBP, TIFF, or RAW
             </span>
           </button>
         )}
@@ -380,7 +380,7 @@ export const SourceDock = memo(function SourceDock({
             color: "var(--text-primary)",
           }}
         >
-          {loadingMessage || "Menganalisis warna foto..."}
+          {loadingMessage || "Analyzing photo colors..."}
         </div>
       )}
 
@@ -411,21 +411,21 @@ export const SourceDock = memo(function SourceDock({
         <SwitchRow
           id="toggle-skin-guard"
           label="Skin Guard"
-          description="Jaga warna kulit natural"
+          description="Keep natural skin tones"
           checked={skinGuard}
           onChange={onToggleSkinGuard}
         />
         <SwitchRow
           id="toggle-raw-safe-wb"
           label="RAW-Safe WB"
-          description="Kunci White Balance As Shot"
+          description="Lock As Shot white balance"
           checked={rawSafeWb}
           onChange={onToggleRawSafeWb}
         />
         <SwitchRow
           id="toggle-lock-exposure"
-          label="Kunci Exposure"
-          description="Samakan kecerahan referensi"
+          label="Match Exposure"
+          description="Match reference brightness"
           checked={lockExposure}
           onChange={onToggleLockExposure}
         />
@@ -437,7 +437,7 @@ export const SourceDock = memo(function SourceDock({
           className="mw-btn-tonal w-full mt-1"
         >
           <RefreshCw size={15} strokeWidth={1.5} aria-hidden="true" />
-          <span>Analisis Ulang</span>
+          <span>Re-analyze</span>
         </button>
       </section>
 
@@ -449,7 +449,7 @@ export const SourceDock = memo(function SourceDock({
           className="text-[12px] leading-[16px] font-semibold m-0"
           style={{ color: "var(--text-secondary)" }}
         >
-          Riwayat
+          History
         </h2>
 
         {history.length === 0 ? (
@@ -457,7 +457,7 @@ export const SourceDock = memo(function SourceDock({
             className="text-[11px] leading-[15px] m-0 py-1"
             style={{ color: "var(--text-muted)" }}
           >
-            Belum ada riwayat preset
+            No saved presets yet
           </p>
         ) : (
           <ul className="list-none m-0 p-0 flex flex-col gap-0.5">

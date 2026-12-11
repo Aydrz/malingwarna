@@ -35,9 +35,9 @@ Captured directly from `MalingWarna.exe` v0.1.0 running on Windows WebView2:
 
 ### 1. Load a reference photo and optional target photo
 
-Drop a reference image onto the main canvas, click **Pilih Foto Referensi**, or paste from the clipboard (`Ctrl+V`). In single-reference mode (Mode 1), MalingWarna derives a base preset directly from the reference image.
+Drop a reference image onto the main canvas, click **Choose Reference Photo**, or paste from the clipboard (`Ctrl+V`). In single-reference mode (Mode 1), MalingWarna derives a base preset directly from the reference image.
 
-Drop a second ungraded photo into the **Foto Target** slot on the left to enter matched mode (Mode 2). MalingWarna calculates the relative color delta from `golden_cafe_ref.jpg` onto `street_portrait_raw.jpg`, then lets you inspect the result live with a draggable Before/After split divider. Turn off **RAW-Safe WB** in the left dock whenever you want to adjust Temperature (`Suhu`) and Tint manually.
+Drop a second ungraded photo into the **Target Photo** slot on the left to enter matched mode (Mode 2). MalingWarna calculates the relative color delta from `golden_cafe_ref.jpg` onto `street_portrait_raw.jpg`, then lets you inspect the result live with a draggable Before/After split divider. Turn off **RAW-Safe WB** in the left dock whenever you want to adjust **Temp** and **Tint** manually.
 
 <p align="center">
   <img src="docs/screenshots/malingwarna-dark.png" alt="MalingWarna darkroom theme showing Mode 2 Split Before/After grading on a real street portrait with live RGB histogram and Basic Tone sliders" width="100%">
@@ -45,13 +45,13 @@ Drop a second ungraded photo into the **Foto Target** slot on the left to enter 
 
 ### 2. Fine-tune curves, HSL, and 3-way color grading
 
-Adjust overall preset strength with **Intensitas** (`0%` to `200%`), refine **Kurva Nada** (`Luma`, `R`, `G`, `B`) directly over the photo's histogram silhouette, or switch between darkroom (`Gelap`) and archival light (`Terang`) themes from the top bar.
+Adjust overall preset strength with **Amount** (`0%` to `200%`), refine **Tone Curve** (`Luma`, `R`, `G`, `B`) directly over the photo's histogram silhouette, or switch between **Dark** and **Light** themes from the top bar.
 
 <p align="center">
   <img src="docs/screenshots/malingwarna-light.png" alt="MalingWarna archival light theme with Split Before/After preview and interactive Luma tone curve over the live histogram silhouette" width="100%">
 </p>
 
-Switch the bottom bar from **Split** to **3 Panel** to compare `Referensi`, `Sebelum`, and `Sesudah` side by side while dialing shadows, midtones, and highlights on the polar **Color Grading** wheel.
+Switch the bottom bar from **Split** to **3 Panel** to compare `Reference`, `Before`, and `After` side by side while dialing shadows, midtones, and highlights on the polar **Color Grading** wheel.
 
 <p align="center">
   <img src="docs/screenshots/malingwarna-3panel.png" alt="MalingWarna 3-Panel contact sheet comparing Reference, Before, and After photos alongside the interactive 3-Way Color Grading polar wheel" width="100%">
@@ -59,13 +59,13 @@ Switch the bottom bar from **Split** to **3 Panel** to compare `Referensi`, `Seb
 
 ### 3. Export presets, 3D LUTs, and comparison strips
 
-Click **Ekspor** in the top-right corner to save a Lightroom `.xmp` preset, a `.cube` 3D LUT (`17`, `33`, or `65`), a `.json` recipe, or install the `.xmp` directly into `%APPDATA%\Adobe\CameraRaw\Settings\<Group>\`.
+Click **Export** in the top-right corner to save a Lightroom `.xmp` preset, a `.cube` 3D LUT (`17`, `33`, or `65`), a `.json` recipe, or install the `.xmp` directly into `%APPDATA%\Adobe\CameraRaw\Settings\<Group>\`.
 
 <p align="center">
   <img src="docs/screenshots/malingwarna-export.png" alt="MalingWarna export dialog with options for Lightroom .xmp, 3D LUT .cube sizes 17/33/65, 3-panel PNG strip, JSON recipe, and direct Lightroom install" width="100%">
 </p>
 
-Clicking **Simpan Banding PNG** writes a side-by-side comparison strip directly from the Rust engine:
+Clicking **Save Comparison PNG** writes a side-by-side comparison strip directly from the Rust engine:
 
 <p align="center">
   <img src="docs/screenshots/malingwarna-comparison-strip.png" alt="Actual comparison strip PNG exported by MalingWarna showing REFERENCE, BEFORE, and AFTER photos side by side" width="100%">
@@ -108,7 +108,7 @@ Live grading frames stream from Rust to an HTML `<canvas>` as a zero-encode `MWF
 Two safety guards start enabled by default in the left source dock:
 
 - Skin-Tone Guard clamps Orange Hue to `-12..+12` and Orange Saturation to `-20..+18` so portraits stay natural.
-- RAW-Safe WB locks Temperature (`Suhu`) and Tint to `As Shot` (`0`) so presets work across mixed lighting without forcing a fixed white balance shift on RAW files. Toggle it off whenever you want manual white balance edits.
+- RAW-Safe WB locks **Temp** and **Tint** to `As Shot` (`0`) so presets work across mixed lighting without forcing a fixed white balance shift on RAW files. Toggle it off whenever you want manual white balance edits.
 
 ### Exports and standalone packaging
 

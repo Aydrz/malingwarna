@@ -75,11 +75,11 @@ export const HeaderBar = memo(function HeaderBar({
           type="button"
           onClick={onToggleSourceDrawer}
           aria-expanded={sourceDrawerOpen}
-          aria-label="Buka panel sumber foto"
+          aria-label="Open photo sources panel"
           className="mw-btn-ghost mw-drawer-toggle px-2"
         >
           <PanelLeft size={16} strokeWidth={1.5} aria-hidden="true" />
-          <span>Sumber</span>
+          <span>Sources</span>
         </button>
 
         <div className="flex items-center gap-2">
@@ -96,14 +96,14 @@ export const HeaderBar = memo(function HeaderBar({
       <div className="flex items-center gap-3 min-w-0">
         <div className="mw-inline-title-wrap">
           <label htmlFor="header-preset-name" className="sr-only">
-            Nama preset
+            Preset name
           </label>
           <input
             id="header-preset-name"
             type="text"
             value={presetName}
             onChange={(e) => onPresetNameChange(e.target.value)}
-            placeholder="Nama preset"
+            placeholder="Preset name"
             className="mw-inline-title"
             maxLength={80}
           />
@@ -119,8 +119,8 @@ export const HeaderBar = memo(function HeaderBar({
           role="status"
           aria-label={
             workMode === "matched"
-              ? "Mode kerja: Banding Target"
-              : "Mode kerja: Referensi"
+              ? "Work mode: Match Target"
+              : "Work mode: Reference"
           }
           className="mw-mode-strip"
         >
@@ -128,13 +128,13 @@ export const HeaderBar = memo(function HeaderBar({
             data-active={workMode === "single" ? "true" : "false"}
             className="mw-mode-segment"
           >
-            Referensi
+            Reference
           </span>
           <span
             data-active={workMode === "matched" ? "true" : "false"}
             className="mw-mode-segment"
           >
-            Banding Target
+            Match Target
           </span>
         </div>
       </div>
@@ -149,13 +149,13 @@ export const HeaderBar = memo(function HeaderBar({
             className="mw-btn-ghost"
           >
             <FolderOpen size={16} strokeWidth={1.5} aria-hidden="true" />
-            <span>Resep</span>
+            <span>Recipe</span>
           </button>
 
           {recipeMenuOpen && (
             <div
               role="menu"
-              aria-label="Menu resep JSON"
+              aria-label="JSON recipe menu"
               className="absolute right-0 mt-1 w-[184px] rounded-[6px] p-1 z-30 flex flex-col gap-0.5"
               style={{
                 background: "var(--bg-panel)",
@@ -173,7 +173,7 @@ export const HeaderBar = memo(function HeaderBar({
                 className="mw-menu-item"
               >
                 <FolderOpen size={16} strokeWidth={1.5} aria-hidden="true" />
-                <span>Buka Resep JSON</span>
+                <span>Open JSON Recipe</span>
               </button>
               <button
                 type="button"
@@ -185,7 +185,7 @@ export const HeaderBar = memo(function HeaderBar({
                 className="mw-menu-item"
               >
                 <Save size={16} strokeWidth={1.5} aria-hidden="true" />
-                <span>Simpan Resep JSON</span>
+                <span>Save JSON Recipe</span>
               </button>
             </div>
           )}
@@ -196,19 +196,19 @@ export const HeaderBar = memo(function HeaderBar({
           onClick={onToggleTheme}
           aria-pressed={theme === "light"}
           aria-label={
-            theme === "dark" ? "Ganti ke tema terang" : "Ganti ke tema gelap"
+            theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
           }
           className="mw-btn-ghost"
         >
           {theme === "dark" ? (
             <>
               <Moon size={16} strokeWidth={1.5} aria-hidden="true" />
-              <span>Gelap</span>
+              <span>Dark</span>
             </>
           ) : (
             <>
               <Sun size={16} strokeWidth={1.5} aria-hidden="true" />
-              <span>Terang</span>
+              <span>Light</span>
             </>
           )}
         </button>
@@ -225,13 +225,13 @@ export const HeaderBar = memo(function HeaderBar({
           disabled={!hasReference}
           title={
             hasReference
-              ? "Ekspor preset .xmp, .cube, atau pasang ke Lightroom"
-              : "Muat foto referensi terlebih dahulu"
+              ? "Export .xmp, .cube, or install to Lightroom"
+              : "Load a reference photo first"
           }
           className="mw-btn-primary h-[36px]"
         >
           <Download size={16} strokeWidth={1.5} aria-hidden="true" />
-          <span>Ekspor</span>
+          <span>Export</span>
         </button>
       </div>
     </header>

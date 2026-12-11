@@ -93,14 +93,14 @@ pub fn extract_bytes_from_body(body: &InvokeBody) -> Result<Vec<u8>, String> {
             let mut out = Vec::with_capacity(arr.len());
             for val in arr {
                 let Some(n) = val.as_u64().filter(|&v| v <= u8::MAX as u64) else {
-                    return Err("Payload array byte tidak valid.".to_string());
+                    return Err("Invalid byte array payload.".to_string());
                 };
                 out.push(n as u8);
             }
             Ok(out)
         }
         InvokeBody::Json(_) => {
-            Err("Payload unggahan biner harus berupa raw ArrayBuffer/Uint8Array.".to_string())
+            Err("Binary upload payload must be a raw ArrayBuffer/Uint8Array.".to_string())
         }
     }
 }
@@ -295,7 +295,7 @@ pub async fn load_reference_image(
         Ok::<_, String>((cached, recipe, histogram, mode))
     })
     .await
-    .map_err(|e| format!("Gagal memproses foto referensi: {e}"))??;
+    .map_err(|e| format!("Failed to process reference photo: {e}"))??;
 
     let meta = cached_ref.bundle.meta.clone();
     {
@@ -333,7 +333,7 @@ async fn load_reference_bytes_inner(
         Ok::<_, String>((cached, recipe, histogram, mode))
     })
     .await
-    .map_err(|e| format!("Gagal memproses gambar clipboard: {e}"))??;
+    .map_err(|e| format!("Failed to process clipboard image: {e}"))??;
 
     let meta = cached_ref.bundle.meta.clone();
     {
@@ -391,7 +391,7 @@ pub async fn load_target_image(
             Ok::<_, String>((cached, recipe, histogram, mode))
         })
         .await
-        .map_err(|e| format!("Gagal memproses foto target: {e}"))??;
+        .map_err(|e| format!("Failed to process target photo: {e}"))??;
 
     let meta = cached_target.bundle.meta.clone();
     {
@@ -430,7 +430,7 @@ async fn load_target_bytes_inner(
             Ok::<_, String>((cached, recipe, histogram, mode))
         })
         .await
-        .map_err(|e| format!("Gagal memproses gambar target clipboard: {e}"))??;
+        .map_err(|e| format!("Failed to process target clipboard image: {e}"))??;
 
     let meta = cached_target.bundle.meta.clone();
     {
@@ -487,7 +487,7 @@ pub async fn clear_target_image(
         Ok::<_, String>((recipe, histogram))
     })
     .await
-    .map_err(|e| format!("Gagal kembali ke Mode 1: {e}"))??;
+    .map_err(|e| format!("Failed to return to single-reference mode: {e}"))??;
 
     cache_histogram(&state, gen, recipe.clone(), histogram);
     Ok(recipe)
@@ -501,7 +501,7 @@ pub async fn reanalyze_recipe(
     let opts = state.resolve_options(Some(options));
     let ref_img = state
         .get_reference()
-        .ok_or_else(|| "Muat foto referensi terlebih dahulu sebelum analisis ulang.".to_string())?;
+        .ok_or_else(|| "Load a reference photo first before re-analyzing.".to_string())?;
     let tgt_img = state.get_target();
     let gen = state.current_source_gen();
 
@@ -511,7 +511,7 @@ pub async fn reanalyze_recipe(
         Ok::<_, String>((recipe, histogram))
     })
     .await
-    .map_err(|e| format!("Gagal menganalisis ulang resep: {e}"))??;
+    .map_err(|e| format!("Failed to re-analyze recipe: {e}"))??;
 
     cache_histogram(&state, gen, recipe.clone(), histogram);
     Ok(recipe)
@@ -527,7 +527,7 @@ pub async fn render_preview(
 ) -> Result<Response, String> {
     let active = state
         .get_active_image()
-        .ok_or_else(|| "Belum ada foto yang dimuat untuk dirender.".to_string())?;
+        .ok_or_else(|| "No photo loaded to render.".to_string())?;
     let gen = state.current_source_gen();
     let ticket = state.next_render_ticket();
     let ticket_ref = state.render_ticket.clone();
@@ -555,7 +555,7 @@ pub async fn render_preview(
         Ok(Some((packet, histogram)))
     })
     .await
-    .map_err(|e| format!("Gagal merender pratinjau: {e}"))??;
+    .map_err(|e| format!("Failed to render preview: {e}"))??;
 
     match outcome {
         Some((packet, histogram)) => {
@@ -570,7 +570,7 @@ pub async fn render_preview(
 pub fn get_original_preview(state: State<'_, AppState>) -> Result<Response, String> {
     let active = state
         .get_active_image()
-        .ok_or_else(|| "Belum ada foto aktif yang dimuat.".to_string())?;
+        .ok_or_else(|| "No active photo loaded.".to_string())?;
     Ok(Response::new(active.original_jpeg.clone()))
 }
 
@@ -578,7 +578,7 @@ pub fn get_original_preview(state: State<'_, AppState>) -> Result<Response, Stri
 pub fn get_reference_preview(state: State<'_, AppState>) -> Result<Response, String> {
     let ref_img = state
         .get_reference()
-        .ok_or_else(|| "Foto referensi belum dimuat.".to_string())?;
+        .ok_or_else(|| "Reference photo is not loaded.".to_string())?;
     Ok(Response::new(ref_img.original_jpeg.clone()))
 }
 
@@ -586,7 +586,7 @@ pub fn get_reference_preview(state: State<'_, AppState>) -> Result<Response, Str
 pub fn get_target_preview(state: State<'_, AppState>) -> Result<Response, String> {
     let tgt_img = state
         .get_target()
-        .ok_or_else(|| "Foto target belum dimuat.".to_string())?;
+        .ok_or_else(|| "Target photo is not loaded.".to_string())?;
     Ok(Response::new(tgt_img.original_jpeg.clone()))
 }
 
@@ -594,7 +594,7 @@ pub fn get_target_preview(state: State<'_, AppState>) -> Result<Response, String
 pub fn get_reference_thumb(state: State<'_, AppState>) -> Result<Response, String> {
     let ref_img = state
         .get_reference()
-        .ok_or_else(|| "Foto referensi belum dimuat.".to_string())?;
+        .ok_or_else(|| "Reference photo is not loaded.".to_string())?;
     Ok(Response::new(ref_img.thumb_jpeg.clone()))
 }
 
@@ -602,7 +602,7 @@ pub fn get_reference_thumb(state: State<'_, AppState>) -> Result<Response, Strin
 pub fn get_target_thumb(state: State<'_, AppState>) -> Result<Response, String> {
     let tgt_img = state
         .get_target()
-        .ok_or_else(|| "Foto target belum dimuat.".to_string())?;
+        .ok_or_else(|| "Target photo is not loaded.".to_string())?;
     Ok(Response::new(tgt_img.thumb_jpeg.clone()))
 }
 
@@ -641,7 +641,7 @@ pub async fn get_preview_histogram(
         Ok::<_, String>(hist)
     })
     .await
-    .map_err(|e| format!("Gagal menghitung histogram: {e}"))??;
+    .map_err(|e| format!("Failed to compute histogram: {e}"))??;
 
     cache_histogram(&state, gen, recipe, histogram.clone());
     Ok(histogram)
@@ -746,7 +746,7 @@ pub async fn export_preset(
                         .map_err(|e| e.to_string())
                 }
                 (None, None) => Err(
-                    "Muat minimal satu foto sebelum mengekspor strip perbandingan PNG.".to_string(),
+                    "Load at least one photo before exporting a comparison PNG strip.".to_string(),
                 ),
             }
         } else {
@@ -754,7 +754,7 @@ pub async fn export_preset(
         }
     })
     .await
-    .map_err(|e| format!("Gagal mengekspor preset: {e}"))??;
+    .map_err(|e| format!("Failed to export preset: {e}"))??;
 
     let resolved_dir = if !req.output_dir.trim().is_empty() {
         Some(req.output_dir.trim().to_string())
@@ -795,7 +795,7 @@ pub async fn install_to_lightroom(
         install_xmp_to_lightroom(&recipe_for_task).map_err(|e| e.to_string())
     })
     .await
-    .map_err(|e| format!("Gagal memasang preset ke Lightroom: {e}"))??;
+    .map_err(|e| format!("Failed to install preset to Lightroom: {e}"))??;
 
     record_history_entry(&state, &recipe, Some(result.installed_path.clone()), None);
     Ok(result)
@@ -808,7 +808,7 @@ pub async fn save_recipe_json(path: String, recipe: PresetRecipe) -> Result<Stri
         core_save_recipe_json(Path::new(&target), &recipe).map_err(|e| e.to_string())
     })
     .await
-    .map_err(|e| format!("Gagal menyimpan resep JSON: {e}"))??;
+    .map_err(|e| format!("Failed to save JSON recipe: {e}"))??;
     Ok(path)
 }
 
@@ -818,7 +818,7 @@ pub async fn load_recipe_json(path: String) -> Result<PresetRecipe, String> {
         core_load_recipe_json(Path::new(&path)).map_err(|e| e.to_string())
     })
     .await
-    .map_err(|e| format!("Gagal memuat resep JSON: {e}"))?
+    .map_err(|e| format!("Failed to load JSON recipe: {e}"))?
 }
 
 #[tauri::command]
@@ -849,32 +849,32 @@ pub fn save_settings(
 
 #[tauri::command]
 pub async fn pick_image_file(title: Option<String>) -> Result<Option<String>, String> {
-    let dialog_title = title.unwrap_or_else(|| "Pilih Foto".to_string());
+    let dialog_title = title.unwrap_or_else(|| "Choose Photo".to_string());
     tauri::async_runtime::spawn_blocking(move || {
         rfd::FileDialog::new()
             .set_title(&dialog_title)
-            .add_filter("Semua Foto & RAW", IMAGE_ALL_EXTS)
-            .add_filter("Foto Standar (JPG, PNG, WEBP, TIFF)", IMAGE_STD_EXTS)
-            .add_filter("Kamera RAW (ARW, CR2, CR3, NEF, DNG, RAF)", IMAGE_RAW_EXTS)
+            .add_filter("All Photos & RAW", IMAGE_ALL_EXTS)
+            .add_filter("Standard Photos (JPG, PNG, WEBP, TIFF)", IMAGE_STD_EXTS)
+            .add_filter("Camera RAW (ARW, CR2, CR3, NEF, DNG, RAF)", IMAGE_RAW_EXTS)
             .pick_file()
             .map(|p| p.to_string_lossy().to_string())
     })
     .await
-    .map_err(|e| format!("Gagal membuka dialog pilih foto: {e}"))
+    .map_err(|e| format!("Failed to open file dialog: {e}"))
 }
 
 #[tauri::command]
 pub async fn pick_recipe_file(title: Option<String>) -> Result<Option<String>, String> {
-    let dialog_title = title.unwrap_or_else(|| "Buka Resep MalingWarna (.json)".to_string());
+    let dialog_title = title.unwrap_or_else(|| "Open MalingWarna Recipe (.json)".to_string());
     tauri::async_runtime::spawn_blocking(move || {
         rfd::FileDialog::new()
             .set_title(&dialog_title)
-            .add_filter("Resep JSON", &["json"])
+            .add_filter("JSON Recipe", &["json"])
             .pick_file()
             .map(|p| p.to_string_lossy().to_string())
     })
     .await
-    .map_err(|e| format!("Gagal membuka dialog resep: {e}"))
+    .map_err(|e| format!("Failed to open recipe dialog: {e}"))
 }
 
 #[tauri::command]
@@ -884,7 +884,7 @@ pub async fn pick_save_path(
     title: Option<String>,
     initial_dir: Option<String>,
 ) -> Result<Option<String>, String> {
-    let dialog_title = title.unwrap_or_else(|| "Simpan Berkas".to_string());
+    let dialog_title = title.unwrap_or_else(|| "Save File".to_string());
     tauri::async_runtime::spawn_blocking(move || {
         let mut dialog = rfd::FileDialog::new().set_title(&dialog_title);
         if let Some(dir) = initial_dir.filter(|s| !s.trim().is_empty()) {
@@ -908,7 +908,7 @@ pub async fn pick_save_path(
                     dialog = dialog.add_filter("PNG Image (*.png)", &["png"]);
                 }
                 "json" => {
-                    dialog = dialog.add_filter("Resep MalingWarna (*.json)", &["json"]);
+                    dialog = dialog.add_filter("MalingWarna Recipe (*.json)", &["json"]);
                 }
                 other if !other.is_empty() => {
                     dialog = dialog.add_filter("File", &[other]);
@@ -919,7 +919,7 @@ pub async fn pick_save_path(
         dialog.save_file().map(|p| p.to_string_lossy().to_string())
     })
     .await
-    .map_err(|e| format!("Gagal membuka dialog simpan: {e}"))
+    .map_err(|e| format!("Failed to open save dialog: {e}"))
 }
 
 #[tauri::command]
@@ -927,7 +927,7 @@ pub async fn pick_folder(
     title: Option<String>,
     initial_dir: Option<String>,
 ) -> Result<Option<String>, String> {
-    let dialog_title = title.unwrap_or_else(|| "Pilih Folder Ekspor".to_string());
+    let dialog_title = title.unwrap_or_else(|| "Choose Export Folder".to_string());
     tauri::async_runtime::spawn_blocking(move || {
         let mut dialog = rfd::FileDialog::new().set_title(&dialog_title);
         if let Some(dir) = initial_dir.filter(|s| !s.trim().is_empty()) {
@@ -941,14 +941,14 @@ pub async fn pick_folder(
             .map(|p| p.to_string_lossy().to_string())
     })
     .await
-    .map_err(|e| format!("Gagal membuka dialog folder: {e}"))
+    .map_err(|e| format!("Failed to open folder dialog: {e}"))
 }
 
 #[tauri::command]
 pub fn open_folder_in_explorer(path: String) -> Result<(), String> {
     let target = Path::new(&path);
     if !target.exists() {
-        return Err(format!("Lokasi tidak ditemukan: {path}"));
+        return Err(format!("Path not found: {path}"));
     }
     let mut cmd = Command::new("explorer.exe");
     if target.is_file() {
@@ -959,6 +959,6 @@ pub fn open_folder_in_explorer(path: String) -> Result<(), String> {
     #[cfg(windows)]
     cmd.creation_flags(CREATE_NO_WINDOW);
     cmd.spawn()
-        .map_err(|e| format!("Gagal membuka Windows Explorer: {e}"))?;
+        .map_err(|e| format!("Failed to open Windows Explorer: {e}"))?;
     Ok(())
 }

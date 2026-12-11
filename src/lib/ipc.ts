@@ -84,7 +84,7 @@ export function parseMwf1Packet(
     byteOffset = 0;
     byteLength = copy.byteLength;
   } else {
-    throw new Error("Format paket bingkai pratinjau MWF1 tidak dikenali.");
+    throw new Error("Unrecognized MWF1 preview frame packet format.");
   }
 
   // Empty response signals a superseded render ticket on the backend
@@ -92,7 +92,7 @@ export function parseMwf1Packet(
     return null;
   }
   if (byteLength < MWF1_HEADER_BYTES) {
-    throw new Error("Paket bingkai pratinjau MWF1 tidak lengkap.");
+    throw new Error("Incomplete MWF1 preview frame packet.");
   }
 
   const view = new DataView(buf, byteOffset, byteLength);
@@ -102,7 +102,7 @@ export function parseMwf1Packet(
     view.getUint8(2) !== 0x46 ||
     view.getUint8(3) !== 0x31
   ) {
-    throw new Error("Header paket pratinjau MWF1 tidak valid.");
+    throw new Error("Invalid MWF1 preview frame header.");
   }
 
   const width = view.getUint32(4, true);
@@ -111,7 +111,7 @@ export function parseMwf1Packet(
   const pixelBytes = width * height * 4;
 
   if (width === 0 || height === 0 || byteLength < MWF1_HEADER_BYTES + pixelBytes) {
-    throw new Error("Ukuran piksel pratinjau MWF1 tidak sesuai.");
+    throw new Error("Invalid MWF1 preview pixel dimensions.");
   }
 
   const r = new Array<number>(256);
@@ -313,7 +313,7 @@ export async function ipcExportPreset(
 ): Promise<ExportResult> {
   if (!isTauriRuntime()) {
     throw new Error(
-      "Ekspor berkas lokal memerlukan aplikasi desktop MalingWarna.exe."
+      "Local file export requires the MalingWarna.exe desktop application."
     );
   }
   return invoke<ExportResult>("export_preset", { recipe, req });
@@ -324,7 +324,7 @@ export async function ipcInstallToLightroom(
 ): Promise<InstallResult> {
   if (!isTauriRuntime()) {
     throw new Error(
-      "Pemasangan langsung ke Lightroom memerlukan aplikasi desktop MalingWarna.exe."
+      "Direct Lightroom installation requires the MalingWarna.exe desktop application."
     );
   }
   return invoke<InstallResult>("install_to_lightroom", { recipe });

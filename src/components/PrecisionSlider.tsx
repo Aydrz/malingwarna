@@ -135,7 +135,7 @@ export function PrecisionSlider({
         <label
           htmlFor={inputId}
           onDoubleClick={handleReset}
-          title="Klik ganda untuk reset nilai"
+          title="Double-click to reset value"
           className="mw-slider-label"
           style={{
             color: disabled ? "var(--text-disabled)" : undefined,
@@ -150,7 +150,7 @@ export function PrecisionSlider({
             inputMode="decimal"
             value={draft}
             autoFocus
-            aria-label={`Ketik nilai ${label}`}
+            aria-label={`Type ${label} value`}
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commitInlineEdit}
             onKeyDown={handleDraftKeyDown}
@@ -167,8 +167,8 @@ export function PrecisionSlider({
             disabled={disabled}
             onClick={beginInlineEdit}
             onDoubleClick={handleReset}
-            aria-label={`Ubah nilai ${label}, saat ini ${formatted}`}
-            title="Klik untuk ketik angka, klik ganda untuk reset"
+            aria-label={`Edit ${label} value, current ${formatted}`}
+            title="Click to type value, double-click to reset"
             className="tabular-num mw-slider-readout"
             style={{
               color: disabled
