@@ -1,0 +1,51 @@
+name: Publish GitHub Package
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js for GitHub Packages
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@aydrz'
+
+      - name: Assemble package payload
+        run: |
+          mkdir -p npm-pkg
+          cp README.md LICENSE npm-pkg/ && mkdir -p npm-pkg/docs && cp docs/ARCHITECTURE.md npm-pkg/docs/ || true
+          cat << 'EOF' > npm-pkg/package.json
+{
+  "name": "@aydrz/malingwarna",
+  "version": "1.0.1",
+  "description": "Offline Windows color grading desktop app extracting Lightroom .xmp presets and 3D LUT .cube files.",
+  "license": "MIT",
+  "homepage": "https://github.com/Aydrz/malingwarna",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aydrz/malingwarna.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
+EOF
+
+      - name: Publish to GitHub Packages
+        working-directory: npm-pkg
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish
