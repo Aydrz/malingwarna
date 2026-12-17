@@ -1,34 +1,61 @@
-<p align="left">
+<div align="center">
+
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/svg/malingwarna-lockup-horizontal-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="brand/svg/malingwarna-lockup-horizontal-light.svg">
-    <img alt="MalingWarna" src="brand/svg/malingwarna-lockup-horizontal-light.svg" width="320">
+    <source media="(prefers-color-scheme: dark)" srcset="brand/svg/malingwarna-lockup-horizontal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="brand/svg/malingwarna-lockup-horizontal-light.svg" />
+    <img alt="MalingWarna" src="brand/svg/malingwarna-lockup-horizontal-light.svg" width="320" />
   </picture>
 </p>
 
-# MalingWarna Desktop
+<h1>MalingWarna Desktop</h1>
 
-[![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-cc3219)](https://github.com/Aydrz/malingwarna/releases/latest)
-[![Platform Windows 10/11 x64](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-191817)](#download-and-quick-start)
-[![License MIT](https://img.shields.io/badge/license-MIT-422818)](LICENSE)
-[![Stack Rust + Tauri v2 + React 19](https://img.shields.io/badge/stack-Rust%20%2B%20Tauri%20v2%20%2B%20React%2019-2d2a28)](docs/ARCHITECTURE.md)
+<p>
+  <strong>Offline Windows color grading app built with Rust and Tauri v2.</strong><br />
+  Extract tone curves, 8-channel HSL, 3-way color grading, calibration, and grain from reference photos into Lightroom <code>.xmp</code> presets and 3D LUT <code>.cube</code> files.
+</p>
 
-MalingWarna is an offline Windows color grading application built with Rust and Tauri v2. Load a reference photo and the engine extracts tone curves, 8-channel HSL, 3-way color grading, camera calibration, and film grain into Adobe Lightroom presets (`.xmp`) and 3D LUTs (`.cube`).
+<p>
+  <a href="https://github.com/Aydrz/malingwarna/releases/latest"><img src="https://img.shields.io/badge/Release-v0.1.0-CC3219?style=flat-square&logo=github&logoColor=FFFFFF" alt="Release v0.1.0" /></a>
+  <a href="https://github.com/Aydrz/malingwarna/actions/workflows/ci.yml"><img src="https://github.com/Aydrz/malingwarna/actions/workflows/ci.yml/badge.svg?style=flat-square" alt="MalingWarna CI" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows_10%2F11_x64-191817?style=flat-square" alt="Windows 10/11 x64" />
+  <a href="docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-Tauri_v2_%2B_React_19-2D2A28?style=flat-square&logo=rust&logoColor=FFFFFF" alt="Rust Tauri v2 React 19" /></a>
+  <img src="https://img.shields.io/badge/Binary-5.16_MB_(0_DLL)-191817?style=flat-square" alt="5.16 MB Single EXE" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-422818?style=flat-square" alt="MIT License" /></a>
+</p>
+
+<p>
+  <a href="https://github.com/Aydrz/malingwarna/releases/latest"><img src="https://img.shields.io/badge/Download-MalingWarna.exe_v0.1.0-CC3219?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="Download MalingWarna.exe v0.1.0" /></a>
+  &nbsp;
+  <a href="https://github.com/Aydrz/malingwarna/releases/download/v0.1.0/malingwarna-promo.mp4"><img src="https://img.shields.io/badge/Watch-Promo_Video_(23.6s)-191817?style=for-the-badge" alt="Watch MalingWarna Promo Video" /></a>
+</p>
+
+<p>
+  <a href="#product-preview">Preview</a> &middot;
+  <a href="#usage-walkthrough">Walkthrough</a> &middot;
+  <a href="#download-and-quick-start">Download</a> &middot;
+  <a href="#technical-overview">Architecture</a> &middot;
+  <a href="#keyboard-shortcuts-and-interactions">Shortcuts</a> &middot;
+  <a href="#building-from-source">Build</a> &middot;
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+</div>
 
 All image decoding, camera RAW preview extraction, color analysis, and file export run locally on Windows. The binary makes no external network calls and ships as one portable `MalingWarna.exe` executable.
 
-## Product showcase
+## Product preview
 
 Produced from real `MalingWarna.exe` v0.1.0 captures and Rust engine outputs on Windows WebView2:
 
 <p align="center">
-  <a href="docs/media/malingwarna-promo.mp4">
-    <img src="docs/media/malingwarna-preview.gif" alt="MalingWarna v0.1.0 launch showcase featuring live Split Before/After grading, real-time Amount and RGB histogram response, Archival Light Theme Tone Curve, 3-Panel Color Grading wheel, Export dialog, and actual exported comparison strip" width="100%">
+  <a href="https://github.com/Aydrz/malingwarna/releases/download/v0.1.0/malingwarna-promo.mp4">
+    <img src="docs/media/malingwarna-preview.gif" alt="MalingWarna v0.1.0 launch preview with live Split Before/After grading, RGB histogram response, Archival Light Theme Tone Curve, 3-Panel Color Grading wheel, Export dialog, and exported comparison strip" width="100%" />
   </a>
 </p>
 
 <p align="center">
-  <sub>23.6 s 1080p30 launch video with audio, built from real <code>MalingWarna.exe</code> v0.1.0 captures. Open <a href="docs/media/malingwarna-promo.mp4">docs/media/malingwarna-promo.mp4</a> for the full-resolution MP4 with sound.</sub>
+  <sub>23.6 s 1080p30 launch video with audio, built from real <code>MalingWarna.exe</code> v0.1.0 captures (<a href="https://github.com/Aydrz/malingwarna/releases/download/v0.1.0/malingwarna-promo.mp4">Direct HD MP4</a> | <a href="docs/media/malingwarna-promo.mp4">Repository MP4</a>).</sub>
 </p>
 
 ## Usage walkthrough
